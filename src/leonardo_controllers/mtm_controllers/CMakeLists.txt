@@ -26,7 +26,6 @@ endif ()
 find_package(ament_cmake REQUIRED)
 find_package(builtin_interfaces REQUIRED)
 find_package(controller_interface REQUIRED)
-find_package(hardware_interface REQUIRED)
 find_package(pluginlib REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclcpp_lifecycle REQUIRED)
@@ -36,12 +35,13 @@ find_package(geometry_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(eigen3_cmake_module REQUIRED)
 find_package(Eigen3 REQUIRED)
+find_package(example_interfaces REQUIRED)
 
 # ament 依赖：用于 ament_target_dependencies 与 ament_export_dependencies
 set(AMENT_DEPENDENCIES
         builtin_interfaces
         controller_interface
-        hardware_interface
+        example_interfaces
         pluginlib
         rclcpp
         rclcpp_lifecycle
