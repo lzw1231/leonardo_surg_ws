@@ -17,9 +17,8 @@ find_package(ament_cmake REQUIRED)
 install(
         DIRECTORY
         urdf
-        psm_description
+        psm_ecm_holder_assembly_description
         mtm_description
-        ecm_description
         ft3215_description
         DESTINATION share/${PROJECT_NAME}
 )

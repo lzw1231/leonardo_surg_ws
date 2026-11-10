@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+
+    <joint name="${prefix}_joint_02_03" type="fixed">
+        <parent link="${prefix}_02" />
+        <child link="${prefix}_03" />
+        <origin xyz="-${x_offset_02_03} 0 0" rpy="0 0 0" />
+    </joint>
+
+
+</robot>

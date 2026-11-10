@@ -3,10 +3,10 @@
 
     <!-- ==================== 引入 fd 主手 ==================== -->
     <xacro:include
-        filename="$(find leonardo_description)/mtm_description/urdf/fd_bimanual.urdf.xacro" />
+        filename="$(find leonardo_description)/master_side_assembly_description/urdf/fd_bimanual.urdf.xacro" />
 
     <!-- ==================== 引入 snake 从手  ==================== -->
-    <xacro:include filename="$(find leonardo_description)/psm_description/urdf/snakes.urdf.xacro" />
+    <xacro:include filename="$(find leonardo_description)/master_side_assembly_description/urdf/snakes.urdf.xacro" />
 
     <!-- ==================== 把 PSM 从手 挂到 MTM 双手 上 ==================== -->
     <joint name="MTM_PSM_base" type="fixed">
