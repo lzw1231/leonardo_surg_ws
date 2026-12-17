@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 连杆材质库 s1 s2 s3，各22个link -->
-<robot xmlns:xacro="shturl.cc/YCaYlob6VjBlncowviL">
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
     <xacro:property name="alpha" value="1" />
 

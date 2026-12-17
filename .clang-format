@@ -1,5 +1,5 @@
 BasedOnStyle: LLVM
-ColumnLimit: 140
+ColumnLimit: 120
 IndentWidth: 4
 SortIncludes: true
 IncludeBlocks: Regroup    # 按类别重新分组，而非仅排序

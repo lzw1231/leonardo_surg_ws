@@ -3,10 +3,14 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
 
-    <joint name="${prefix}_joint_02_03" type="fixed">
-        <parent link="${prefix}_02" />
-        <child link="${prefix}_03" />
-        <origin xyz="-${x_offset_02_03} 0 0" rpy="0 0 0" />
+    <joint name="holder_joint_00_01" type="revolute">
+        <parent link="holder_00" />
+        <child link="holder_01" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+
+        <axis xyz="1 0 0" />
+
+        <limit lower="${-pi}" upper="${pi}" effort="10.0" velocity="${pi}" />
     </joint>
 
 

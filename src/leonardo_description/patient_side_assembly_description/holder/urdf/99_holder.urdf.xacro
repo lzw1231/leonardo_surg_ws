@@ -2,11 +2,8 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
 
-    <xacro:include
-        filename="$(find leonardo_description)/patient_side_assembly_description/holder/urdf/00_holder_links.xacro" />
-
-    <xacro:include
-        filename="$(find leonardo_description)/patient_side_assembly_description/holder/urdf/00_holder_joints.xacro" />
+    <xacro:include filename="00_holder_links.xacro" />
+    <xacro:include filename="00_holder_joints.xacro" />
 
 
 </robot>
