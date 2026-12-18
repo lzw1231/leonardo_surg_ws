@@ -2,4 +2,10 @@
 
 #include <pluginlib/class_list_macros.hpp>
 
-PLUGINLIB_EXPORT_CLASS(  mtm_hardware_interface::FDRightHardwareInterface,  hardware_interface::SystemInterface)
+namespace mtm_hardware_interface {
+
+FDRightHardwareInterface::FDRightHardwareInterface() : FDBaseHardwareInterface("right") {}
+
+} // namespace mtm_hardware_interface
+
+PLUGINLIB_EXPORT_CLASS(mtm_hardware_interface::FDRightHardwareInterface, hardware_interface::SystemInterface)

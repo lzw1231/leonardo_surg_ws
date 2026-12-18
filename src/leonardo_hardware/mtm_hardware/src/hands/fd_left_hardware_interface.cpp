@@ -2,7 +2,10 @@
 
 #include <pluginlib/class_list_macros.hpp>
 
-PLUGINLIB_EXPORT_CLASS(
-  mtm_hardware_interface::FDLeftHardwareInterface,
-  hardware_interface::SystemInterface)
+namespace mtm_hardware_interface {
 
+FDLeftHardwareInterface::FDLeftHardwareInterface() : FDBaseHardwareInterface("left") {}
+
+} // namespace mtm_hardware_interface
+
+PLUGINLIB_EXPORT_CLASS(mtm_hardware_interface::FDLeftHardwareInterface, hardware_interface::SystemInterface)

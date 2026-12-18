@@ -33,6 +33,16 @@ controller_interface::CallbackReturn FDBaseEeController::on_init() {
             node->declare_parameter<std::vector<std::string>>("joints", std::vector<std::string>{});
         }
 
+        // 平移
+        if (!node->has_parameter("transform_translation")) {
+            node->declare_parameter<std::vector<double>>("transform_translation", std::vector<double>{0.0, 0.0, 0.0});
+        }
+
+        // 旋转
+        if (!node->has_parameter("transform_rotation")) {
+            node->declare_parameter<std::vector<double>>("transform_rotation", std::vector<double>{0.0, 0.0, 0.0});
+        }
+
         // 为所有导出接口分配固定存储空间。
         reference_interfaces_.assign(REF_SIZE, QNAN);
 
@@ -85,6 +95,11 @@ FDBaseEeController::on_configure(const rclcpp_lifecycle::State & /* previous_sta
             }
         }
 
+        // 坐标变换参数仅在配置阶段解析，控制周期内不再读取参数服务器。
+        if (!configure_transform()) {
+            return controller_interface::CallbackReturn::ERROR;
+        }
+
         // 状态接口下标在 on_activate() 中绑定。
         state_index_.assign(JOINT_COUNT, INVALID_INDEX);
 
@@ -99,6 +114,53 @@ FDBaseEeController::on_configure(const rclcpp_lifecycle::State & /* previous_sta
     RCLCPP_INFO(logger_, "%s 末端状态控制器配置完成", side_.c_str());
 
     return controller_interface::CallbackReturn::SUCCESS;
+}
+
+/**
+ * @brief 根据参数构造末端坐标变换。
+ *
+ * 平移参数顺序为 [x, y, z]，旋转参数顺序为 [roll, pitch, yaw]，
+ * 角度单位为弧度。旋转采用 Rx * Ry * Rz 的组合顺序。
+ */
+bool FDBaseEeController::configure_transform() {
+    const auto translation = get_node()->get_parameter("transform_translation").as_double_array();
+    const auto rotation = get_node()->get_parameter("transform_rotation").as_double_array();
+
+    if (translation.size() != 3) {
+        RCLCPP_ERROR(logger_, "transform_translation 必须包含 3 个元素 [x, y, z]，当前为 %zu 个", translation.size());
+        return false;
+    }
+
+    if (rotation.size() != 3) {
+        RCLCPP_ERROR(logger_, "transform_rotation 必须包含 3 个元素 [roll, pitch, yaw]，当前为 %zu 个",
+                     rotation.size());
+        return false;
+    }
+
+    for (std::size_t i = 0; i < 3; ++i) {
+        if (!std::isfinite(translation[i])) {
+            RCLCPP_ERROR(logger_, "transform_translation[%zu] 不是有限数值", i);
+            return false;
+        }
+        if (!std::isfinite(rotation[i])) {
+            RCLCPP_ERROR(logger_, "transform_rotation[%zu] 不是有限数值", i);
+            return false;
+        }
+    }
+
+    const Eigen::Quaterniond rotation_quaternion = Eigen::AngleAxisd(rotation[0], Eigen::Vector3d::UnitX()) *
+                                                   Eigen::AngleAxisd(rotation[1], Eigen::Vector3d::UnitY()) *
+                                                   Eigen::AngleAxisd(rotation[2], Eigen::Vector3d::UnitZ());
+
+    transform_.setIdentity();
+    transform_.linear() = rotation_quaternion.normalized().toRotationMatrix();
+    transform_.translation() = Eigen::Vector3d(translation[0], translation[1], translation[2]);
+
+    RCLCPP_INFO(logger_,
+                "%s 坐标变换配置完成：translation=[%.6f, %.6f, %.6f], "
+                "rotation=[%.6f, %.6f, %.6f] rad",
+                side_.c_str(), translation[0], translation[1], translation[2], rotation[0], rotation[1], rotation[2]);
+    return true;
 }
 
 /**
@@ -208,6 +270,7 @@ FDBaseEeController::on_cleanup(const rclcpp_lifecycle::State & /* previous_state
     state_index_.clear();
 
     std::fill(reference_interfaces_.begin(), reference_interfaces_.end(), QNAN);
+    transform_.setIdentity();
 
     return controller_interface::CallbackReturn::SUCCESS;
 }
@@ -250,10 +313,11 @@ FDBaseEeController::update_reference_from_subscribers(const rclcpp::Time & /* ti
 }
 
 /**
- * @brief 读取硬件状态并更新末端引用接口。
+ * @brief 读取硬件状态、应用坐标变换并更新末端引用接口。
  *
- * 位置、欧拉角和夹爪数据经过有效性检查后直接转发。
- * 四元数根据硬件提供的 roll、pitch、yaw 计算。
+ * 根据硬件位置和欧拉角构造原始位姿，将配置的刚体变换左乘到原始位姿，
+ * 并将变换后的位姿转换为位置、四元数和欧拉角输出。
+ * 夹爪状态不参与空间坐标变换，独立转发。
  */
 controller_interface::return_type FDBaseEeController::update_and_write_commands(const rclcpp::Time & /* time */,
                                                                                 const rclcpp::Duration & /* period */) {
@@ -276,27 +340,36 @@ controller_interface::return_type FDBaseEeController::update_and_write_commands(
         return controller_interface::return_type::OK;
     }
 
-    // 位置数据直接转发。
-    reference_interfaces_[EE_X] = x;
-    reference_interfaces_[EE_Y] = y;
-    reference_interfaces_[EE_Z] = z;
+    // 根据硬件欧拉角构造原始姿态，旋转组合顺序为 Rx * Ry * Rz。
+    const Eigen::Quaterniond source_quaternion = Eigen::AngleAxisd(roll, Eigen::Vector3d::UnitX()) *
+                                                 Eigen::AngleAxisd(pitch, Eigen::Vector3d::UnitY()) *
+                                                 Eigen::AngleAxisd(yaw, Eigen::Vector3d::UnitZ());
 
-    // 欧拉角数据直接转发。
-    reference_interfaces_[EE_ROLL] = roll;
-    reference_interfaces_[EE_PITCH] = pitch;
-    reference_interfaces_[EE_YAW] = yaw;
+    // 将刚体变换左乘到原始位姿：p_out = R * p_in + t，q_out = q_T * q_in。
+    const Eigen::Vector3d source_position(x, y, z);
+    const Eigen::Vector3d transformed_position = transform_ * source_position;
 
-    // 根据固定的 Rx * Ry * Rz 顺序生成四元数。
-    const Eigen::Quaterniond quaternion = Eigen::AngleAxisd(roll, Eigen::Vector3d::UnitX()) *
-                                          Eigen::AngleAxisd(pitch, Eigen::Vector3d::UnitY()) *
-                                          Eigen::AngleAxisd(yaw, Eigen::Vector3d::UnitZ());
+    const Eigen::Quaterniond transform_quaternion(transform_.linear());
+    const Eigen::Quaterniond transformed_quaternion = (transform_quaternion * source_quaternion).normalized();
 
-    const Eigen::Quaterniond normalized_quaternion = quaternion.normalized();
+    // 旋转外参为单位旋转时保留原始欧拉角，避免不必要的角度分支变化。
+    // 存在旋转外参时，再从变换后的旋转矩阵提取 Rx * Ry * Rz 欧拉角。
+    const Eigen::Vector3d transformed_euler = transform_.linear().isIdentity(1e-12)
+                                                  ? Eigen::Vector3d(roll, pitch, yaw)
+                                                  : transformed_quaternion.toRotationMatrix().eulerAngles(0, 1, 2);
 
-    reference_interfaces_[EE_QW] = normalized_quaternion.w();
-    reference_interfaces_[EE_QX] = normalized_quaternion.x();
-    reference_interfaces_[EE_QY] = normalized_quaternion.y();
-    reference_interfaces_[EE_QZ] = normalized_quaternion.z();
+    reference_interfaces_[EE_X] = transformed_position.x();
+    reference_interfaces_[EE_Y] = transformed_position.y();
+    reference_interfaces_[EE_Z] = transformed_position.z();
+
+    reference_interfaces_[EE_QW] = transformed_quaternion.w();
+    reference_interfaces_[EE_QX] = transformed_quaternion.x();
+    reference_interfaces_[EE_QY] = transformed_quaternion.y();
+    reference_interfaces_[EE_QZ] = transformed_quaternion.z();
+
+    reference_interfaces_[EE_ROLL] = transformed_euler.x();
+    reference_interfaces_[EE_PITCH] = transformed_euler.y();
+    reference_interfaces_[EE_YAW] = transformed_euler.z();
 
     // 夹爪状态独立转发；无效时输出 NaN。
     reference_interfaces_[EE_GRIPPER] = std::isfinite(gripper) ? gripper : QNAN;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mtm_controllers/common/visibility_control.hpp"
+#include <Eigen/Geometry>
 #include <controller_interface/chainable_controller_interface.hpp>
 #include <cstddef>
 #include <hardware_interface/handle.hpp>
@@ -14,7 +15,8 @@ namespace mtm_controllers {
 /**
  * @brief 主手末端状态转发控制器的公共基类。
  *
- * 本控制器从硬件状态接口读取七个关节状态，并将其转换为末端引用接口：
+ * 本控制器从硬件状态接口读取七个关节状态，应用可选的末端坐标变换，
+ * 并将转换后的末端状态写入引用接口。
  *
  * joints 参数顺序固定为：
  *
@@ -26,24 +28,11 @@ namespace mtm_controllers {
  *   [5] yaw
  *   [6] gripper
  *
- * 位置、欧拉角和夹爪数据经过有限值检查后直接转发。
+ * transform_translation 和 transform_rotation 分别表示平移与旋转外参。
+ * 两者默认均为零向量，对应单位变换；未配置时不改变原始位姿。
  *
- * 四元数接口不直接从硬件读取，而是根据 roll、pitch、yaw
- * 计算得到，并与末端欧拉角一起导出。
- *
- * 导出的引用接口为：
- *
- *   ee/x
- *   ee/y
- *   ee/z
- *   ee/qw
- *   ee/qx
- *   ee/qy
- *   ee/qz
- *   ee/roll
- *   ee/pitch
- *   ee/yaw
- *   ee/gripper
+ * 导出的引用接口为 ee/x、ee/y、ee/z、ee/qw、ee/qx、ee/qy、ee/qz、
+ * ee/roll、ee/pitch、ee/yaw 和 ee/gripper。
  */
 class MTM_CONTROLLERS_PUBLIC FDBaseEeController : public controller_interface::ChainableControllerInterface {
   public:
@@ -57,7 +46,7 @@ class MTM_CONTROLLERS_PUBLIC FDBaseEeController : public controller_interface::C
     /**
      * @brief 初始化控制器。
      *
-     * 负责声明参数和分配引用接口存储空间。
+     * 声明关节名称和坐标变换参数，并分配引用接口存储空间。
      */
     controller_interface::CallbackReturn on_init() override;
 
@@ -112,15 +101,12 @@ class MTM_CONTROLLERS_PUBLIC FDBaseEeController : public controller_interface::C
                                                                         const rclcpp::Duration &period) override;
 
     /**
-     * @brief 读取硬件状态并更新末端引用接口。
+     * @brief 读取硬件状态、应用坐标变换并更新末端引用接口。
      */
     controller_interface::return_type update_and_write_commands(const rclcpp::Time &time,
                                                                 const rclcpp::Duration &period) override;
 
   private:
-    /**
-     * @brief 引用接口在 reference_interfaces_ 中的下标。
-     */
     enum RefIndex : std::size_t {
         EE_X = 0,
         EE_Y,
@@ -146,6 +132,16 @@ class MTM_CONTROLLERS_PUBLIC FDBaseEeController : public controller_interface::C
     static constexpr double QNAN = std::numeric_limits<double>::quiet_NaN();
 
     /**
+     * @brief 根据参数构造末端坐标变换。
+     *
+     * 平移顺序为 [x, y, z]；旋转顺序为 [roll, pitch, yaw]，单位为弧度。
+     * 旋转采用 Rx * Ry * Rz 的组合顺序。
+     *
+     * @return true 表示参数有效且变换构造成功。
+     */
+    bool configure_transform();
+
+    /**
      * @brief 查找并缓存状态接口下标。
      *
      * @return true 表示所有状态接口绑定成功。
@@ -169,6 +165,13 @@ class MTM_CONTROLLERS_PUBLIC FDBaseEeController : public controller_interface::C
 
     /// 按固定顺序保存七个关节名称。
     std::vector<std::string> joints_name_;
+
+    /**
+     * @brief 从硬件原始末端坐标系到控制器输出坐标系的刚体变换。
+     *
+     * 默认初始化为单位变换，保证未配置外参时保持原始位姿。
+     */
+    Eigen::Isometry3d transform_{Eigen::Isometry3d::Identity()};
 
     /**
      * @brief 末端引用接口数据存储。
