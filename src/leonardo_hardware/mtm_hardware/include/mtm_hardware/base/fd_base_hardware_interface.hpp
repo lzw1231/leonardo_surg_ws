@@ -46,7 +46,7 @@ class MTM_HARDWARE_PUBLIC FDBaseHardwareInterface : public hardware_interface::S
   protected:
     /**
      * @brief 构造指定侧设备的公共硬件接口。
-     * @param side 设备侧标识，仅允许由派生插件传入 "left" 或 "right"。
+     * @param side 设备侧标识，值为 "left" 或 "right"。
      *
      * 通过构造函数注入设备身份，使基类日志在初始化、运行及故障处理阶段
      * 始终使用对应设备的 logger，避免左右设备故障信息混淆。

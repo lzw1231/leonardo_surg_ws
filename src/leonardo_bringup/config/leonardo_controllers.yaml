@@ -75,7 +75,6 @@ leonardo/arm_mapping_controller:
     pedal_key_event_topic: /leonardo/foot_pedal/pedal_key_event
     arm_mapping_cmd_topic: /leonardo/arm_mapping/arm_mapping_cmd
 
-
 # ------------------------------------------------------------------------------
 # 末端控制器（控制 psm_1、psm_2 、psm_3 从臂、 ecm_1内窥镜）
 # ------------------------------------------------------------------------------

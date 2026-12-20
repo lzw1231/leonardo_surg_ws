@@ -153,7 +153,7 @@
     </joint>
 
     <!-- ============================================================ -->
-    <!-- ros2_control：左侧                                            -->
+    <!-- ros2_control：左侧主手                                            -->
     <!-- ============================================================ -->
     <ros2_control name="FDLeftHardware" type="system">
         <hardware>
@@ -210,7 +210,7 @@
     </ros2_control>
 
     <!-- ============================================================ -->
-    <!-- ros2_control：右侧                                            -->
+    <!-- ros2_control：右侧主手                                            -->
     <!-- ============================================================ -->
     <ros2_control name="FDRightHardware" type="system">
         <hardware>
@@ -220,7 +220,6 @@
             <param name="inertia_interface_name">fd_right_inertia</param>
             <param name="effector_mass">-0.71</param>
         </hardware>
-
 
         <joint name="fd_right_x">
             <command_interface name="effort" />
