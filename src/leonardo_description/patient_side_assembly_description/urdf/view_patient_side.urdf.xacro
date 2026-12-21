@@ -1,8 +1,0 @@
-<?xml version="1.0"?>
-<robot name="patient_side" xmlns:xacro="http://www.ros.org/wiki/xacro">
-    <!-- 导入snake_robot -->
-
-    <xacro:include
-        filename="$(find leonardo_description)/patient_side_assembly_description/psm/urdf/snakes.urdf.xacro" />
-
-</robot>

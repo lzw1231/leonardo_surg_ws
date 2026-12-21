@@ -1,0 +1,303 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- ============================================================ -->
+    <!-- 1. 几何参数与关节运动限制                                      -->
+    <!-- ============================================================ -->
+
+    <!-- 相邻主体 Link 之间的固定偏移，单位：m -->
+    <xacro:property name="offset_y_01_02" value="0.0023" />
+    <xacro:property name="offset_y_04_05" value="0.0029" />
+    <xacro:property name="offset_y_05_06" value="0.0225" />
+
+    <!-- 关节运动限制 -->
+    <xacro:property name="joint_effort_limit" value="1000" />
+    <xacro:property name="joint_velocity_limit" value="${4.0 * pi}" />
+
+    <!-- 公转机构参数 -->
+    <xacro:property name="orbit_radius" value="0.0023" />
+    <xacro:property name="orbit_lower_limit" value="${-pi/8.0}" />
+    <xacro:property name="orbit_upper_limit" value="${pi/8.0}" />
+
+
+    <!-- ============================================================ -->
+    <!-- 2. 齿轮中心安装偏移参数                                        -->
+    <!-- ============================================================ -->
+
+    <!-- 以下参数均表示 Y 方向偏移，单位：m。
+         L/R 后缀沿用原始模型中的命名。 -->
+
+    <xacro:property name="origin_gear_center_02_R" value="0.0" />
+
+    <xacro:property name="origin_gear_center_03_L" value="0.0023" />
+    <xacro:property name="origin_gear_center_03_R" value="0.0" />
+
+    <xacro:property name="origin_gear_center_04_L" value="0.0" />
+
+    <xacro:property name="origin_gear_center_06_R" value="0.0" />
+
+    <xacro:property name="origin_gear_center_07_L" value="0.0023" />
+    <xacro:property name="origin_gear_center_07_R" value="0.0" />
+
+    <xacro:property name="origin_gear_center_08_L" value="0.00116" />
+    <xacro:property name="origin_gear_center_08_R" value="0.00215" />
+
+    <xacro:property name="origin_gear_center_09_L" value="0.0023" />
+    <xacro:property name="origin_gear_center_09_R" value="0.0" />
+
+    <xacro:property name="origin_gear_center_10_L" value="0.0" />
+
+
+    <!-- ============================================================ -->
+    <!-- 3. ECM 01 与 ECM 02 主体连接                                  -->
+    <!-- ============================================================ -->
+
+    <!-- ECM 01 与 ECM 02 之间的固定连接 -->
+    <joint name="ecm_joint_01_to_02" type="fixed">
+        <parent link="ecm_01" />
+        <child link="ecm_02" />
+        <origin xyz="0 ${offset_y_01_02} 0" rpy="0 0 0" />
+    </joint>
+
+
+    <!-- ============================================================ -->
+    <!-- 4. ECM 02 公转与 ECM 03 自转机构                               -->
+    <!-- ============================================================ -->
+
+    <!-- ECM 02 公转关节 -->
+    <joint name="ecm_joint_02_orbit" type="revolute">
+        <parent link="ecm_02" />
+        <child link="ecm_orbit_carrier_02" />
+        <origin xyz="0 ${origin_gear_center_02_R} 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+        <limit
+            lower="${orbit_lower_limit}"
+            upper="${orbit_upper_limit}"
+            effort="${joint_effort_limit}"
+            velocity="${joint_velocity_limit}" />
+    </joint>
+
+    <!-- ECM 03 自转关节，由 ECM 02 公转关节驱动 -->
+    <joint name="ecm_joint_03_spin" type="continuous">
+        <parent link="ecm_orbit_carrier_02" />
+        <child link="ecm_gear_center_03" />
+        <origin xyz="0 ${orbit_radius} 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+        <limit
+            effort="${joint_effort_limit}"
+            velocity="${joint_velocity_limit}" />
+        <mimic joint="ecm_joint_02_orbit" multiplier="1" offset="0" />
+    </joint>
+
+    <!-- ECM 03 齿轮中心与主体之间的固定安装连接 -->
+    <joint name="ecm_joint_03_gear_mount" type="fixed">
+        <parent link="ecm_gear_center_03" />
+        <child link="ecm_03" />
+        <origin xyz="0 ${origin_gear_center_03_L} 0" rpy="0 0 0" />
+    </joint>
+
+
+    <!-- ============================================================ -->
+    <!-- 5. ECM 03 公转与 ECM 04 自转机构                               -->
+    <!-- ============================================================ -->
+
+    <!-- ECM 03 公转关节 -->
+    <joint name="ecm_joint_03_orbit" type="revolute">
+        <parent link="ecm_03" />
+        <child link="ecm_orbit_carrier_03" />
+        <origin xyz="0 ${origin_gear_center_03_R} 0" rpy="0 0 0" />
+        <axis xyz="1 0 0" />
+        <limit
+            lower="${orbit_lower_limit}"
+            upper="${orbit_upper_limit}"
+            effort="${joint_effort_limit}"
+            velocity="${joint_velocity_limit}" />
+    </joint>
+
+    <!-- ECM 04 自转关节，由 ECM 03 公转关节驱动 -->
+    <joint name="ecm_joint_04_spin" type="continuous">
+        <parent link="ecm_orbit_carrier_03" />
+        <child link="ecm_gear_center_04" />
+        <origin xyz="0 ${orbit_radius} 0" rpy="0 0 0" />
+        <axis xyz="1 0 0" />
+        <limit
+            effort="${joint_effort_limit}"
+            velocity="${joint_velocity_limit}" />
+        <mimic joint="ecm_joint_03_orbit" multiplier="1" offset="0" />
+    </joint>
+
+    <!-- ECM 04 齿轮中心与主体之间的固定安装连接 -->
+    <joint name="ecm_joint_04_gear_mount" type="fixed">
+        <parent link="ecm_gear_center_04" />
+        <child link="ecm_04" />
+        <origin xyz="0 ${origin_gear_center_04_L} 0" rpy="0 0 0" />
+    </joint>
+
+
+    <!-- ============================================================ -->
+    <!-- 6. ECM 04、05 与 ECM 06 主体固定连接                           -->
+    <!-- ============================================================ -->
+
+    <!-- ECM 04 与 ECM 05 之间的固定连接 -->
+    <joint name="ecm_joint_04_to_05" type="fixed">
+        <parent link="ecm_04" />
+        <child link="ecm_05" />
+        <origin xyz="0 ${offset_y_04_05} 0" rpy="0 0 0" />
+    </joint>
+
+    <!-- ECM 05 与 ECM 06 之间的固定连接 -->
+    <joint name="ecm_joint_05_to_06" type="fixed">
+        <parent link="ecm_05" />
+        <child link="ecm_06" />
+        <origin xyz="0 ${offset_y_05_06} 0" rpy="0 0 0" />
+    </joint>
+
+
+    <!-- ============================================================ -->
+    <!-- 7. ECM 06 公转与 ECM 07 自转机构                               -->
+    <!-- ============================================================ -->
+
+    <!-- ECM 06 公转关节 -->
+    <joint name="ecm_joint_06_orbit" type="revolute">
+        <parent link="ecm_06" />
+        <child link="ecm_orbit_carrier_06" />
+        <origin xyz="0 ${origin_gear_center_06_R} 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+        <limit
+            lower="${orbit_lower_limit}"
+            upper="${orbit_upper_limit}"
+            effort="${joint_effort_limit}"
+            velocity="${joint_velocity_limit}" />
+    </joint>
+
+    <!-- ECM 07 自转关节，由 ECM 06 公转关节驱动 -->
+    <joint name="ecm_joint_07_spin" type="continuous">
+        <parent link="ecm_orbit_carrier_06" />
+        <child link="ecm_gear_center_07" />
+        <origin xyz="0 ${orbit_radius} 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+        <limit
+            effort="${joint_effort_limit}"
+            velocity="${joint_velocity_limit}" />
+        <mimic joint="ecm_joint_06_orbit" multiplier="1" offset="0" />
+    </joint>
+
+    <!-- ECM 07 齿轮中心与主体之间的固定安装连接 -->
+    <joint name="ecm_joint_07_gear_mount" type="fixed">
+        <parent link="ecm_gear_center_07" />
+        <child link="ecm_07" />
+        <origin xyz="0 ${origin_gear_center_07_L} 0" rpy="0 0 0" />
+    </joint>
+
+
+    <!-- ============================================================ -->
+    <!-- 8. ECM 07 公转与 ECM 08 自转机构                               -->
+    <!-- ============================================================ -->
+
+    <!-- ECM 07 公转关节 -->
+    <joint name="ecm_joint_07_orbit" type="revolute">
+        <parent link="ecm_07" />
+        <child link="ecm_orbit_carrier_07" />
+        <origin xyz="0 ${origin_gear_center_07_R} 0" rpy="0 0 0" />
+        <axis xyz="1 0 0" />
+        <limit
+            lower="${orbit_lower_limit}"
+            upper="${orbit_upper_limit}"
+            effort="${joint_effort_limit}"
+            velocity="${joint_velocity_limit}" />
+    </joint>
+
+    <!-- ECM 08 自转关节，由 ECM 07 公转关节驱动 -->
+    <joint name="ecm_joint_08_spin" type="continuous">
+        <parent link="ecm_orbit_carrier_07" />
+        <child link="ecm_gear_center_08" />
+        <origin xyz="0 ${orbit_radius} 0" rpy="0 0 0" />
+        <axis xyz="1 0 0" />
+        <limit
+            effort="${joint_effort_limit}"
+            velocity="${joint_velocity_limit}" />
+        <mimic joint="ecm_joint_07_orbit" multiplier="1" offset="0" />
+    </joint>
+
+    <!-- ECM 08 齿轮中心与主体之间的固定安装连接 -->
+    <joint name="ecm_joint_08_gear_mount" type="fixed">
+        <parent link="ecm_gear_center_08" />
+        <child link="ecm_08" />
+        <origin xyz="0 ${origin_gear_center_08_L} 0" rpy="0 0 0" />
+    </joint>
+
+
+    <!-- ============================================================ -->
+    <!-- 9. ECM 08 公转与 ECM 09 自转机构                               -->
+    <!-- ============================================================ -->
+
+    <!-- ECM 08 公转关节 -->
+    <joint name="ecm_joint_08_orbit" type="revolute">
+        <parent link="ecm_08" />
+        <child link="ecm_orbit_carrier_08" />
+        <origin xyz="0 ${origin_gear_center_08_R} 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+        <limit
+            lower="${orbit_lower_limit}"
+            upper="${orbit_upper_limit}"
+            effort="${joint_effort_limit}"
+            velocity="${joint_velocity_limit}" />
+    </joint>
+
+    <!-- ECM 09 自转关节，由 ECM 08 公转关节驱动 -->
+    <joint name="ecm_joint_09_spin" type="continuous">
+        <parent link="ecm_orbit_carrier_08" />
+        <child link="ecm_gear_center_09" />
+        <origin xyz="0 ${orbit_radius} 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+        <limit
+            effort="${joint_effort_limit}"
+            velocity="${joint_velocity_limit}" />
+        <mimic joint="ecm_joint_08_orbit" multiplier="1" offset="0" />
+    </joint>
+
+    <!-- ECM 09 齿轮中心与主体之间的固定安装连接 -->
+    <joint name="ecm_joint_09_gear_mount" type="fixed">
+        <parent link="ecm_gear_center_09" />
+        <child link="ecm_09" />
+        <origin xyz="0 ${origin_gear_center_09_L} 0" rpy="0 0 0" />
+    </joint>
+
+
+    <!-- ============================================================ -->
+    <!-- 10. ECM 09 公转与 ECM 10 自转机构                              -->
+    <!-- ============================================================ -->
+
+    <!-- ECM 09 公转关节 -->
+    <joint name="ecm_joint_09_orbit" type="revolute">
+        <parent link="ecm_09" />
+        <child link="ecm_orbit_carrier_09" />
+        <origin xyz="0 ${origin_gear_center_09_R} 0" rpy="0 0 0" />
+        <axis xyz="1 0 0" />
+        <limit
+            lower="${orbit_lower_limit}"
+            upper="${orbit_upper_limit}"
+            effort="${joint_effort_limit}"
+            velocity="${joint_velocity_limit}" />
+    </joint>
+
+    <!-- ECM 10 自转关节，由 ECM 09 公转关节驱动 -->
+    <joint name="ecm_joint_10_spin" type="continuous">
+        <parent link="ecm_orbit_carrier_09" />
+        <child link="ecm_gear_center_10" />
+        <origin xyz="0 ${orbit_radius} 0" rpy="0 0 0" />
+        <axis xyz="1 0 0" />
+        <limit
+            effort="${joint_effort_limit}"
+            velocity="${joint_velocity_limit}" />
+        <mimic joint="ecm_joint_09_orbit" multiplier="1" offset="0" />
+    </joint>
+
+    <!-- ECM 10 齿轮中心与主体之间的固定安装连接 -->
+    <joint name="ecm_joint_10_gear_mount" type="fixed">
+        <parent link="ecm_gear_center_10" />
+        <child link="ecm_10" />
+        <origin xyz="0 ${origin_gear_center_10_L} 0" rpy="0 0 0" />
+    </joint>
+
+</robot>

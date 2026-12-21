@@ -16,11 +16,11 @@ find_package(ament_cmake REQUIRED)
 
 install(
     DIRECTORY
+        bringup
+        endoscopic_camera_manipulator
+        master_tool_manipulator
+        patient_side_manipulator
         urdf
-        ft3215_description
-        master_side_assembly_description
-        patient_side_assembly_description
-
     DESTINATION
         share/${PROJECT_NAME}
 )

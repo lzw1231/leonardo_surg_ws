@@ -1,18 +1,52 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="leonardo">
 
-    <!-- ==================== 引入 fd 主手 ==================== -->
+    <!-- ==================== 导入 主手 ==================== -->
     <xacro:include
-        filename="$(find leonardo_description)/master_side_assembly_description/urdf/fd_bimanual.urdf.xacro" />
+        filename="$(find leonardo_description)/master_tool_manipulator/urdf/99_mtm.urdf.xacro" />
 
-    <!-- ==================== 引入 snake 从手  ==================== -->
-    <xacro:include filename="$(find leonardo_description)/master_side_assembly_description/urdf/snakes.urdf.xacro" />
+    <!-- ==================== 导入 手术内窥镜  ==================== -->
+    <xacro:include
+        filename="$(find leonardo_description)/endoscopic_camera_manipulator/urdf/99_ecm.urdf.xacro" />
 
-    <!-- ==================== 把 PSM 从手 挂到 MTM 双手 上 ==================== -->
-    <joint name="MTM_PSM_base" type="fixed">
+    <!-- ==================== 导入 手术器械  ==================== -->
+    <xacro:include
+        filename="$(find leonardo_description)/patient_side_manipulator/urdf/99_psm.urdf.xacro" />
+
+
+    <link name="base_footprint" />
+
+    <!-- 固定 主手 -->
+    <joint name="mtm_base" type="fixed">
+        <parent link="base_footprint" />
+        <child link="fd_left_base" />
         <origin xyz="0 0 0" rpy="0 0 0" />
-        <parent link="fd_left_base" />
-        <child link="snakes_footprint" />
+    </joint>
+
+    <!-- 固定 手术内窥镜 -->
+    <joint name="ecm_01_base" type="fixed">
+        <parent link="base_footprint" />
+        <child link="ecm_01" />
+        <origin xyz="0 -0.3 0" rpy="0 0 ${pi/2.0}" />
+    </joint>
+
+    <!-- 固定 手术器械 -->
+    <joint name="snake_1_base" type="fixed">
+        <parent link="base_footprint" />
+        <child link="snake_1_00" />
+        <origin xyz="0 -0.1 0" rpy="0 0 0" />
+    </joint>
+
+    <joint name="snake_2_base" type="fixed">
+        <parent link="base_footprint" />
+        <child link="snake_2_00" />
+        <origin xyz="0 0.1 0" rpy="0 0 0" />
+    </joint>
+
+    <joint name="snake_3_base" type="fixed">
+        <parent link="base_footprint" />
+        <child link="snake_3_00" />
+        <origin xyz="0 0.3 0" rpy="0 0 0" />
     </joint>
 
 </robot>

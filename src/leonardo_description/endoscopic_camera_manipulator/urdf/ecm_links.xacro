@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- ============================================================
+         1. 全局参数
+         ============================================================ -->
+
+    <!--
+        STL 网格缩放系数：
+        当前设置为 0.001，表示 STL 文件使用毫米作为长度单位，
+        转换为 URDF 使用的米。
+
+        如果 STL 文件本身已经使用米作为单位，则应修改为：
+        1.0 1.0 1.0
+    -->
+    <xacro:property name="mesh_scale" value="0.001 0.001 0.001" />
+
+    <!-- 引入 ECM 材质定义 -->
+    <xacro:include
+        filename="$(find leonardo_description)/patient_side/endoscope_arm/materials/materials.xacro" />
+
+
+    <!-- ============================================================
+         2. ECM Link 视觉模型宏
+
+         参数：
+         link_name    : Link 名称
+         material_name: 材质名称
+         mesh_file    : STL 网格文件路径
+         visual_rpy   : STL 网格相对于 Link 坐标系的旋转
+
+         本模型仅用于机器人结构显示，不定义 collision 和 inertial。
+         ============================================================ -->
+
+    <xacro:macro name="ecm_visual_link"
+        params="link_name material_name mesh_file visual_rpy">
+
+        <link name="${link_name}">
+
+            <visual>
+                <!-- STL 网格相对于 Link 坐标系的位姿 -->
+                <origin xyz="0 0 0" rpy="${visual_rpy}" />
+
+                <geometry>
+                    <mesh filename="${mesh_file}"
+                        scale="${mesh_scale}" />
+                </geometry>
+
+                <!-- 使用对应 Link 的材质 -->
+                <material name="${material_name}" />
+            </visual>
+
+        </link>
+
+    </xacro:macro>
+
+
+    <!-- ============================================================
+         3. ECM 主体 Link 定义
+         ============================================================ -->
+
+    <!-- ECM Link 01 -->
+    <xacro:ecm_visual_link
+        link_name="ecm_01"
+        material_name="ecm_material_01"
+        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_01.stl"
+        visual_rpy="0 0 0" />
+
+    <!-- ECM Link 02 -->
+    <xacro:ecm_visual_link
+        link_name="ecm_02"
+        material_name="ecm_material_02"
+        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_02.stl"
+        visual_rpy="0 0 0" />
+
+    <!-- ECM Link 03 -->
+    <xacro:ecm_visual_link
+        link_name="ecm_03"
+        material_name="ecm_material_03"
+        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_03.stl"
+        visual_rpy="0 0 0" />
+
+    <!-- ECM Link 04：保留原始模型坐标旋转 -->
+    <xacro:ecm_visual_link
+        link_name="ecm_04"
+        material_name="ecm_material_04"
+        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_04.stl"
+        visual_rpy="${pi} ${pi/2.0} 0" />
+
+    <!-- ECM Link 05 -->
+    <xacro:ecm_visual_link
+        link_name="ecm_05"
+        material_name="ecm_material_05"
+        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_05.stl"
+        visual_rpy="0 0 0" />
+
+    <!-- ECM Link 06 -->
+    <xacro:ecm_visual_link
+        link_name="ecm_06"
+        material_name="ecm_material_06"
+        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_06.stl"
+        visual_rpy="0 0 0" />
+
+    <!-- ECM Link 07 -->
+    <xacro:ecm_visual_link
+        link_name="ecm_07"
+        material_name="ecm_material_07"
+        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_07.stl"
+        visual_rpy="0 0 0" />
+
+    <!-- ECM Link 08：保留原始模型坐标旋转 -->
+    <xacro:ecm_visual_link
+        link_name="ecm_08"
+        material_name="ecm_material_08"
+        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_08.stl"
+        visual_rpy="${pi} ${pi/2.0} 0" />
+
+    <!-- ECM Link 09 -->
+    <xacro:ecm_visual_link
+        link_name="ecm_09"
+        material_name="ecm_material_09"
+        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_09.stl"
+        visual_rpy="0 0 0" />
+
+    <!-- ECM Link 10：保留原始模型坐标旋转 -->
+    <xacro:ecm_visual_link
+        link_name="ecm_10"
+        material_name="ecm_material_10"
+        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_10.stl"
+        visual_rpy="${pi} ${pi/2.0} 0" />
+
+
+    <!-- ============================================================
+         4. ECM 公转载体辅助 Link
+
+         这些 Link 用于描述公转关节的运动学结构。
+         当前不配置 STL、collision 和 inertial。
+         ============================================================ -->
+
+    <link name="ecm_orbit_carrier_02" />
+
+    <link name="ecm_orbit_carrier_03" />
+
+    <link name="ecm_orbit_carrier_06" />
+
+    <link name="ecm_orbit_carrier_07" />
+
+    <link name="ecm_orbit_carrier_08" />
+
+    <link name="ecm_orbit_carrier_09" />
+
+
+    <!-- ============================================================
+         5. ECM 齿轮中心辅助 Link
+
+         这些 Link 用于描述公转与从动自转之间的运动学连接。
+         当前不配置 STL、collision 和 inertial。
+         ============================================================ -->
+
+    <link name="ecm_gear_center_03" />
+
+    <link name="ecm_gear_center_04" />
+
+    <link name="ecm_gear_center_07" />
+
+    <link name="ecm_gear_center_08" />
+
+    <link name="ecm_gear_center_09" />
+
+    <link name="ecm_gear_center_10" />
+
+</robot>

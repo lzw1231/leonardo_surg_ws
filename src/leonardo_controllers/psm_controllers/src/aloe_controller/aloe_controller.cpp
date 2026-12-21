@@ -5,33 +5,32 @@
 
 namespace psm_controllers {
 
-// --- 常量定义 (移至此处以避免编译依赖问题) ---
 namespace {
 rclcpp::Logger LOGGER = rclcpp::get_logger("aloe_controller_node");
 const double qNaN = std::numeric_limits<double>::quiet_NaN();
 
 static constexpr int NUM_ARMS = 3;
-static constexpr int JOINTS_PER_ARM = 7;          // IK 输出的 7 个自由度
-static constexpr int CMD_INTERFACES_PER_ARM = 17; // 硬件实际的 17 个电机接口
-static constexpr int TOPIC_DATA_SIZE = 45;
-static constexpr int DATA_PER_ARM_IN_TOPIC = 11;
+static constexpr int JOINTS_PER_ARM = 7;          ///< 单臂IK输出自由度
+static constexpr int CMD_INTERFACES_PER_ARM = 17; ///< 单臂硬件电机接口数量
+static constexpr int TOPIC_DATA_SIZE = 45;        ///< 遥操作数组总长度
+static constexpr int DATA_PER_ARM_IN_TOPIC = 11;  ///< 单臂占用话题数据长度
 
-// 缩放系数：前3个为位置轴（放大），后4个为姿态轴（1:1）
+/// 主手各自由度缩放系数，用于主从运动比例映射
 static constexpr std::array<double, JOINTS_PER_ARM> kScale = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
 } // namespace
 
-// ============================================================================
-// 接口配置
-// ============================================================================
+/**
+ * @brief 配置命令接口列表：s1/s2/s3 各17个位置接口
+ */
 controller_interface::InterfaceConfiguration AloeController::command_interface_configuration() const {
     controller_interface::InterfaceConfiguration config;
     config.type = controller_interface::interface_configuration_type::INDIVIDUAL;
-    const std::vector<std::string> suffixes = {"_j01_base/position",       "_j03_oc/position",         "_j04_oc/position",
-                                               "_j07_oc/position",         "_j08_oc/position",         "_j11_oc/position",
-                                               "_j12_oc/position",         "_j13_oc/position",         "_j14_oc/position",
-                                               "_j17_18/position",         "_j20_21/position",         "_joint_motor_01/position",
-                                               "_joint_motor_02/position", "_joint_motor_03/position", "_joint_motor_04/position",
-                                               "_joint_motor_05/position", "_joint_motor_06/position"};
+    const std::vector<std::string> suffixes = {
+        "_j01_base/position",       "_j03_oc/position",         "_j04_oc/position",         "_j07_oc/position",
+        "_j08_oc/position",         "_j11_oc/position",         "_j12_oc/position",         "_j13_oc/position",
+        "_j14_oc/position",         "_j17_18/position",         "_j20_21/position",         "_joint_motor_01/position",
+        "_joint_motor_02/position", "_joint_motor_03/position", "_joint_motor_04/position", "_joint_motor_05/position",
+        "_joint_motor_06/position"};
     for (const auto &prefix : arm_prefixes_) {
         for (const auto &suffix : suffixes) {
             config.names.push_back(prefix + suffix);
@@ -40,14 +39,16 @@ controller_interface::InterfaceConfiguration AloeController::command_interface_c
     return config;
 }
 
+/**
+ * @brief 状态接口与命令接口一一对应，读取电机反馈位置
+ */
 controller_interface::InterfaceConfiguration AloeController::state_interface_configuration() const {
-    // 状态接口顺序必须与命令接口完全一致
     return command_interface_configuration();
 }
 
-// ============================================================================
-// 生命周期管理
-// ============================================================================
+/**
+ * @brief 初始化：声明遥操作话题参数
+ */
 controller_interface::CallbackReturn AloeController::on_init() {
     try {
         auto node = get_node();
@@ -61,11 +62,14 @@ controller_interface::CallbackReturn AloeController::on_init() {
     return CallbackReturn::SUCCESS;
 }
 
+/**
+ * @brief 配置阶段：读取话题名、初始化臂上下文、订阅遥操作指令
+ */
 controller_interface::CallbackReturn AloeController::on_configure(const rclcpp_lifecycle::State &) {
     auto node = get_node();
     arm_mapping_cmd_topic_name_ = node->get_parameter("arm_mapping_cmd_topic").as_string();
 
-    // 初始化手臂上下文
+    // 初始化三条臂默认状态
     for (int i = 0; i < NUM_ARMS; ++i) {
         arms_[i].name = arm_prefixes_[i];
         arms_[i].is_base_locked = false;
@@ -74,19 +78,23 @@ controller_interface::CallbackReturn AloeController::on_configure(const rclcpp_l
         arms_[i].current_master_joints.fill(0.0);
     }
 
-    // 订阅遥操作数据
-    topic_sub_ = node->create_subscription<std_msgs::msg::Float64MultiArray>(arm_mapping_cmd_topic_name_, rclcpp::QoS(1).reliable(),
-                                                                             [this](const std_msgs::msg::Float64MultiArray::SharedPtr msg) {
-                                                                                 std::lock_guard<std::mutex> lock(data_mutex_);
-                                                                                 if (msg->data.size() == TOPIC_DATA_SIZE) {
-                                                                                     latest_topic_data_ = msg->data;
-                                                                                 }
-                                                                             });
+    // 订阅遥操作数据，仅接收长度合法的消息
+    topic_sub_ = node->create_subscription<std_msgs::msg::Float64MultiArray>(
+        arm_mapping_cmd_topic_name_, rclcpp::QoS(1).reliable(),
+        [this](const std_msgs::msg::Float64MultiArray::SharedPtr msg) {
+            std::lock_guard<std::mutex> lock(data_mutex_);
+            if (msg->data.size() == TOPIC_DATA_SIZE) {
+                latest_topic_data_ = msg->data;
+            }
+        });
 
     RCLCPP_INFO(LOGGER, "Configured with Base-Frame Mapping Logic.");
     return CallbackReturn::SUCCESS;
 }
 
+/**
+ * @brief 激活：重置epoch，指令输出置NaN（安全无指令）
+ */
 controller_interface::CallbackReturn AloeController::on_activate(const rclcpp_lifecycle::State &) {
     RCLCPP_INFO(LOGGER, "Activating...");
     last_epoch_ = -1.0;
@@ -97,6 +105,9 @@ controller_interface::CallbackReturn AloeController::on_activate(const rclcpp_li
     return CallbackReturn::SUCCESS;
 }
 
+/**
+ * @brief 停用：全部指令置NaN，停止驱动跟随
+ */
 controller_interface::CallbackReturn AloeController::on_deactivate(const rclcpp_lifecycle::State &) {
     for (auto &ci : command_interfaces_) {
         (void)ci.set_value(qNaN);
@@ -104,18 +115,18 @@ controller_interface::CallbackReturn AloeController::on_deactivate(const rclcpp_
     return CallbackReturn::SUCCESS;
 }
 
+/**
+ * @brief 清理：释放订阅、清空缓存
+ */
 controller_interface::CallbackReturn AloeController::on_cleanup(const rclcpp_lifecycle::State &) {
     topic_sub_.reset();
     latest_topic_data_.clear();
     return CallbackReturn::SUCCESS;
 }
 
-// ============================================================================
-// 核心逻辑辅助函数
-// ============================================================================
-
 /**
- * @brief 从 Topic 数据中解算指定手臂的 7 个关节角
+ * @brief 从话题位姿信息求解PSM逆运动学，输出7个主手关节
+ * 话题单臂数据：x,y,z,qw,qx,qy,qz,DofFive,*,*,iEndAngle
  */
 bool AloeController::compute_arm_joints(int arm_index, const std::vector<double> &topic_data,
                                         std::array<double, JOINTS_PER_ARM> &out_joints) {
@@ -125,7 +136,7 @@ bool AloeController::compute_arm_joints(int arm_index, const std::vector<double>
     post.iPosY = topic_data[offset + 1];
     post.iPosZ = topic_data[offset + 2];
 
-    // 四元数转方向向量 (简化版，假设特定旋转顺序)
+    // 四元数转换获取器械方向向量
     double qw = topic_data[offset + 3];
     double qx = topic_data[offset + 4];
     double qy = topic_data[offset + 5];
@@ -138,6 +149,7 @@ bool AloeController::compute_arm_joints(int arm_index, const std::vector<double>
     post.iEndAngle = topic_data[offset + 10];
 
     Dof dof_result;
+    // 调用PSM专用运动学求解器
     if (!SurgicalKinematics::solvePsm(post, dof_result)) {
         return false;
     }
@@ -148,13 +160,13 @@ bool AloeController::compute_arm_joints(int arm_index, const std::vector<double>
 }
 
 /**
- * @brief 重置基准帧：锁定当前主手位置和从手硬件位置
+ * @brief 锁定基准帧：记录当前主手+从手位置，作为相对运动零点
+ * 规则：硬件反馈无效时，已锁定则保持旧基准；首次锁定则归零
  */
-void AloeController::resetBaseFrame(ArmContext &arm, const std::array<double, JOINTS_PER_ARM> &current_master, size_t state_offset) {
-    // 1. 锁定主手基准
+void AloeController::resetBaseFrame(ArmContext &arm, const std::array<double, JOINTS_PER_ARM> &current_master,
+                                    size_t state_offset) {
     arm.base_master_joints = current_master;
 
-    // 2. 读取并锁定从手硬件基准
     bool hw_state_valid = true;
     for (size_t k = 0; k < CMD_INTERFACES_PER_ARM; ++k) {
         if (state_offset + k < state_interfaces_.size()) {
@@ -171,34 +183,29 @@ void AloeController::resetBaseFrame(ArmContext &arm, const std::array<double, JO
         }
     }
 
-    // 3. 处理无效状态
     if (!hw_state_valid) {
         if (!arm.is_base_locked) {
-            // 首次初始化且无硬件状态，安全归零
             arm.base_slave_pos.fill(0.0);
         }
-        // 若非首次初始化，保持上一次锁定的基准不变，防止跳变
     }
 
     arm.is_base_locked = true;
-    RCLCPP_INFO(get_node()->get_logger(), "Arm [%s] Base Locked. HW Valid: %s", arm.name.c_str(), hw_state_valid ? "true" : "false");
+    RCLCPP_INFO(get_node()->get_logger(), "Arm [%s] Base Locked. HW Valid: %s", arm.name.c_str(),
+                hw_state_valid ? "true" : "false");
 }
 
 /**
- * @brief 根据基准映射计算当前的 17 个目标命令
- * 公式: Target = Base_Slave + Scale * (Current_Master - Base_Master)
+ * @brief 主从相对映射：Target = base_slave + scale * (current_master - base_master)
+ * 将7个IK自由度映射为17路电机，包含对称、联动机械关系
  */
 std::array<double, CMD_INTERFACES_PER_ARM> AloeController::computeTargetCommands(const ArmContext &arm) const {
     std::array<double, CMD_INTERFACES_PER_ARM> target_cmd;
 
-    // 1. 计算 7 个独立关节的目标值
     double target_joints[JOINTS_PER_ARM];
     for (int j = 0; j < JOINTS_PER_ARM; ++j) {
         double delta = arm.current_master_joints[j] - arm.base_master_joints[j];
 
-        // 获取该独立关节对应的硬件基准值
-        // 映射关系:
-        // j0->idx0, j1->idx1, j2->idx2, j3->idx5, j4->idx6, j5->idx9, j6->idx10
+        // 7自由度到硬件索引映射表
         int hw_idx = 0;
         switch (j) {
         case 0:
@@ -231,42 +238,38 @@ std::array<double, CMD_INTERFACES_PER_ARM> AloeController::computeTargetCommands
         target_joints[j] = base_val + delta * kScale[j];
     }
 
-    // 2. 将 7 个独立关节映射回 17 个硬件接口
-    // 首先将所有接口初始化为基准值（针对非运动关节或虚拟电机）
+    // 默认全部保持基准位置
     target_cmd = arm.base_slave_pos;
 
-    // 然后根据机械结构应用对称/重复逻辑
-    // idx 0,1,2 直接对应
+    // 按机械联动关系填充目标
     target_cmd[0] = target_joints[0];
     target_cmd[1] = target_joints[1];
     target_cmd[2] = target_joints[2];
 
-    // idx 3,4 是 2,1 的负对称
+    // 对称反向轴
     target_cmd[3] = -target_joints[2];
     target_cmd[4] = -target_joints[1];
 
-    // idx 5,6 对应 3,4
     target_cmd[5] = target_joints[3];
     target_cmd[6] = target_joints[4];
 
-    // idx 7,8 是 3,4 的重复
+    // 重复联动轴
     target_cmd[7] = target_joints[3];
     target_cmd[8] = target_joints[4];
 
-    // idx 9,10 对应 5,6
     target_cmd[9] = target_joints[5];
     target_cmd[10] = target_joints[6];
 
-    // idx 11-16 保持基准值 (已在初始化时赋值)
+    // idx11~16 维持基准，不运动
 
     return target_cmd;
 }
 
-// ============================================================================
-// 主循环 Update
-// ============================================================================
+/**
+ * @brief 控制周期回调
+ * 流程：读取遥操作数据 → 检测epoch跳变 → IK求解 → 按需重置基准 → 生成并下发电机指令
+ */
 controller_interface::return_type AloeController::update(const rclcpp::Time &, const rclcpp::Duration &) {
-    // 1. 获取最新数据
     std::vector<double> topic_data;
     double current_epoch = qNaN;
     {
@@ -278,7 +281,7 @@ controller_interface::return_type AloeController::update(const rclcpp::Time &, c
         current_epoch = topic_data[44];
     }
 
-    // 2. 检测 Epoch 变化 (主从切换信号)
+    // epoch变化代表主从切换/复位请求，触发基准重锁
     bool need_reset = false;
     if (std::isfinite(current_epoch)) {
         if (last_epoch_ < 0 || std::abs(current_epoch - last_epoch_) > 0.5) {
@@ -289,24 +292,22 @@ controller_interface::return_type AloeController::update(const rclcpp::Time &, c
         return controller_interface::return_type::OK;
     }
 
-    // 3. 逐臂处理
+    // 依次处理三条臂
     for (int i = 0; i < NUM_ARMS; ++i) {
         ArmContext &arm = arms_[i];
         size_t interface_offset = static_cast<size_t>(i) * CMD_INTERFACES_PER_ARM;
 
-        // 3.1 解算主手关节角
+        // IK失败则跳过该臂本轮控制
         if (!compute_arm_joints(i, topic_data, arm.current_master_joints)) {
             continue;
         }
 
-        // 3.2 如果需要重置，则锁定新的基准帧
+        // 需要复位或尚未锁定基准时，锁定新基准
         if (need_reset || !arm.is_base_locked) {
             resetBaseFrame(arm, arm.current_master_joints, interface_offset);
         }
 
-        // 3.3 计算目标命令并下发
         auto target_cmd = computeTargetCommands(arm);
-
         for (size_t k = 0; k < CMD_INTERFACES_PER_ARM; ++k) {
             size_t cmd_idx = interface_offset + k;
             if (cmd_idx < command_interfaces_.size()) {
@@ -320,5 +321,6 @@ controller_interface::return_type AloeController::update(const rclcpp::Time &, c
 
 } // namespace psm_controllers
 
+// 注册为ros2_control控制器插件
 #include "pluginlib/class_list_macros.hpp"
 PLUGINLIB_EXPORT_CLASS(psm_controllers::AloeController, controller_interface::ControllerInterface)

@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<robot name="patient_side" xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <!-- 导入snake_robot -->
+
+    <xacro:include
+        filename="$(find leonardo_description)/patient_side/endoscope_arm/urdf/endoscope_arm.urdf.xacro" />
+
+    <xacro:include
+        filename="$(find leonardo_description)/patient_side/instrument_arms/urdf/instrument_arms.urdf.xacro" />
+
+    <link name="patient_side_footprint" />
+
+    <!-- 固定内窥镜 -->
+    <joint name="ecm_01_base" type="fixed">
+        <parent link="patient_side_footprint" />
+        <child link="ecm_01" />
+        <origin xyz="0 -0.3 0" rpy="0 0 ${pi/2.0}" />
+    </joint>
+
+    <!-- 固定3条执行器末端 -->
+    <joint name="snake_1_base" type="fixed">
+        <parent link="patient_side_footprint" />
+        <child link="snake_1_00" />
+        <origin xyz="0 -0.1 0" rpy="0 0 0" />
+    </joint>
+
+    <joint name="snake_2_base" type="fixed">
+        <parent link="patient_side_footprint" />
+        <child link="snake_2_00" />
+        <origin xyz="0 0.1 0" rpy="0 0 0" />
+    </joint>
+
+    <joint name="snake_3_base" type="fixed">
+        <parent link="patient_side_footprint" />
+        <child link="snake_3_00" />
+        <origin xyz="0 0.3 0" rpy="0 0 0" />
+    </joint>
+
+</robot>

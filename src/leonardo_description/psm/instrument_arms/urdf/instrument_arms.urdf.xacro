@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<robot name="snake_three_arms" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+
+    <!-- 三条 Snake 从臂分别展开；各文件内部包含自己的固定安装 Joint。 -->
+    <xacro:include filename="$(find leonardo_description)/patient_side/instrument_arms/urdf/snake_1.xacro" />
+    <xacro:include filename="$(find leonardo_description)/patient_side/instrument_arms/urdf/snake_2.xacro" />
+    <xacro:include filename="$(find leonardo_description)/patient_side/instrument_arms/urdf/snake_3.xacro" />
+
+
+</robot>
