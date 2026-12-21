@@ -68,6 +68,10 @@ Visualization Manager:
         Expand Link Details: false
         Expand Tree: false
         Link Tree Style: Links in Alphabetic Order
+        base_footprint:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         ecm_01:
           Alpha: 1
           Show Axes: false
@@ -166,7 +170,75 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-        patient_side_footprint:
+        fd_left_base:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        fd_left_ee:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        fd_left_gripper_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        fd_left_pitch_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        fd_left_roll_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        fd_left_x_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        fd_left_y_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        fd_left_yaw_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        fd_left_z_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        fd_right_base:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        fd_right_ee:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        fd_right_gripper_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        fd_right_pitch_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        fd_right_roll_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        fd_right_x_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        fd_right_y_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        fd_right_yaw_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        fd_right_z_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -722,6 +794,8 @@ Visualization Manager:
       Frame Timeout: 15
       Frames:
         All Enabled: true
+        base_footprint:
+          Value: true
         ecm_01:
           Value: true
         ecm_02:
@@ -766,7 +840,41 @@ Visualization Manager:
           Value: true
         ecm_orbit_carrier_09:
           Value: true
-        patient_side_footprint:
+        fd_left_base:
+          Value: true
+        fd_left_ee:
+          Value: true
+        fd_left_gripper_link:
+          Value: true
+        fd_left_pitch_link:
+          Value: true
+        fd_left_roll_link:
+          Value: true
+        fd_left_x_link:
+          Value: true
+        fd_left_y_link:
+          Value: true
+        fd_left_yaw_link:
+          Value: true
+        fd_left_z_link:
+          Value: true
+        fd_right_base:
+          Value: true
+        fd_right_ee:
+          Value: true
+        fd_right_gripper_link:
+          Value: true
+        fd_right_pitch_link:
+          Value: true
+        fd_right_roll_link:
+          Value: true
+        fd_right_x_link:
+          Value: true
+        fd_right_y_link:
+          Value: true
+        fd_right_yaw_link:
+          Value: true
+        fd_right_z_link:
           Value: true
         snake_1_00:
           Value: true
@@ -1008,7 +1116,7 @@ Visualization Manager:
       Show Axes: true
       Show Names: false
       Tree:
-        patient_side_footprint:
+        base_footprint:
           ecm_01:
             ecm_02:
               ecm_orbit_carrier_02:
@@ -1032,6 +1140,26 @@ Visualization Manager:
                                                   ecm_gear_center_10:
                                                     ecm_10:
                                                       {}
+          fd_left_base:
+            fd_left_x_link:
+              fd_left_y_link:
+                fd_left_z_link:
+                  fd_left_roll_link:
+                    fd_left_pitch_link:
+                      fd_left_yaw_link:
+                        fd_left_ee:
+                          fd_left_gripper_link:
+                            {}
+            fd_right_base:
+              fd_right_x_link:
+                fd_right_y_link:
+                  fd_right_z_link:
+                    fd_right_roll_link:
+                      fd_right_pitch_link:
+                        fd_right_yaw_link:
+                          fd_right_ee:
+                            fd_right_gripper_link:
+                              {}
           snake_1_00:
             snake_1_01:
               snake_1_02:
@@ -1160,7 +1288,7 @@ Visualization Manager:
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
-    Fixed Frame: patient_side_footprint
+    Fixed Frame: base_footprint
     Frame Rate: 30
   Name: root
   Tools:
@@ -1203,16 +1331,16 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 1.1609711647033691
+      Distance: 1.0216546058654785
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: 0.03208915516734123
-        Y: -0.04813987761735916
-        Z: -0.08419949561357498
+        X: 0.06676863133907318
+        Y: -0.01559105422347784
+        Z: -0.07595688849687576
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false

@@ -3,7 +3,7 @@
 
     <!-- 导入统一颜色配置；使用独立命名空间，避免多次导入时属性冲突。 -->
     <xacro:include
-        filename="$(find leonardo_description)/patient_side/instrument_arms/materials/colors.xacro"
+        filename="$(find leonardo_description)/patient_side_manipulator/materials/colors.xacro"
         ns="snake_3_palette" />
 
     <!-- ==================== snake_3 模型 Link ==================== -->
@@ -11,7 +11,7 @@
     <link name="snake_3_00">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/00.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/00.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="0 1.570796326795 -1.570796326795" />
@@ -26,7 +26,7 @@
     <link name="snake_3_01">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/01.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/01.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="0 0 1.570796326795" />
@@ -41,7 +41,7 @@
     <link name="snake_3_02">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/02.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/02.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="3.14159265359 0 1.570796326795" />
@@ -56,7 +56,7 @@
     <link name="snake_3_03">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/03.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/03.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="0 0 1.570796326795" />
@@ -71,7 +71,7 @@
     <link name="snake_3_04">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/04.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/04.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="0 1.570796326795 1.570796326795" />
@@ -86,7 +86,7 @@
     <link name="snake_3_05">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/05.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/05.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="0 0 1.570796326795" />
@@ -101,7 +101,7 @@
     <link name="snake_3_06">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/06.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/06.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="0 0 1.570796326795" />
@@ -116,7 +116,7 @@
     <link name="snake_3_07">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/07.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/07.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="3.14159265359 0 1.570796326795" />
@@ -131,7 +131,7 @@
     <link name="snake_3_08">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/08.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/08.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="3.14159265359 1.570796326795 1.570796326795" />
@@ -146,7 +146,7 @@
     <link name="snake_3_09">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/09.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/09.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="3.14159265359 0 1.570796326795" />
@@ -161,7 +161,7 @@
     <link name="snake_3_10">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/10.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/10.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="0 0 1.570796326795" />
@@ -176,7 +176,7 @@
     <link name="snake_3_11">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/11.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/11.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="0 0 1.570796326795" />
@@ -191,7 +191,7 @@
     <link name="snake_3_12">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/12.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/12.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="0 1.570796326795 1.570796326795" />
@@ -206,7 +206,7 @@
     <link name="snake_3_13">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/13.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/13.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="0 0 1.570796326795" />
@@ -221,7 +221,7 @@
     <link name="snake_3_14">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/14.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/14.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="0 1.570796326795 1.570796326795" />
@@ -236,7 +236,7 @@
     <link name="snake_3_15">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/15.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/15.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="0 0 1.570796326795" />
@@ -251,7 +251,7 @@
     <link name="snake_3_16">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/16.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/16.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="0 0 1.570796326795" />
@@ -266,7 +266,7 @@
     <link name="snake_3_17">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/17.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/17.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="0 0 3.14159265359" />
@@ -281,7 +281,7 @@
     <link name="snake_3_18">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/18.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/18.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="0 0 4.712388980385" />
@@ -296,7 +296,7 @@
     <link name="snake_3_19">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/19.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/19.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="1.570796326795 0 1.570796326795" />
@@ -311,7 +311,7 @@
     <link name="snake_3_20">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/20.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/20.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 -0.004" rpy="1.570796326795 0 1.570796326795" />
@@ -326,7 +326,7 @@
     <link name="snake_3_21">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/21.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/21.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="1.570796326795 0 1.570796326795" />
@@ -341,7 +341,7 @@
     <link name="snake_3_22">
         <visual>
             <geometry>
-                <mesh filename="package://leonardo_description/patient_side/instrument_arms/meshes/stl/22.stl"
+                <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/22.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
             <origin xyz="0 0 0" rpy="1.570796326795 3.14159265359 1.570796326795" />

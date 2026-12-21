@@ -17,7 +17,7 @@
 
     <!-- 引入 ECM 材质定义 -->
     <xacro:include
-        filename="$(find leonardo_description)/patient_side/endoscope_arm/materials/materials.xacro" />
+        filename="$(find leonardo_description)/endoscopic_camera_manipulator/materials/materials.xacro" />
 
 
     <!-- ============================================================
@@ -63,70 +63,70 @@
     <xacro:ecm_visual_link
         link_name="ecm_01"
         material_name="ecm_material_01"
-        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_01.stl"
+        mesh_file="package://leonardo_description/endoscopic_camera_manipulator/meshes/stl/ecm_01.stl"
         visual_rpy="0 0 0" />
 
     <!-- ECM Link 02 -->
     <xacro:ecm_visual_link
         link_name="ecm_02"
         material_name="ecm_material_02"
-        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_02.stl"
+        mesh_file="package://leonardo_description/endoscopic_camera_manipulator/meshes/stl/ecm_02.stl"
         visual_rpy="0 0 0" />
 
     <!-- ECM Link 03 -->
     <xacro:ecm_visual_link
         link_name="ecm_03"
         material_name="ecm_material_03"
-        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_03.stl"
+        mesh_file="package://leonardo_description/endoscopic_camera_manipulator/meshes/stl/ecm_03.stl"
         visual_rpy="0 0 0" />
 
     <!-- ECM Link 04：保留原始模型坐标旋转 -->
     <xacro:ecm_visual_link
         link_name="ecm_04"
         material_name="ecm_material_04"
-        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_04.stl"
+        mesh_file="package://leonardo_description/endoscopic_camera_manipulator/meshes/stl/ecm_04.stl"
         visual_rpy="${pi} ${pi/2.0} 0" />
 
     <!-- ECM Link 05 -->
     <xacro:ecm_visual_link
         link_name="ecm_05"
         material_name="ecm_material_05"
-        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_05.stl"
+        mesh_file="package://leonardo_description/endoscopic_camera_manipulator/meshes/stl/ecm_05.stl"
         visual_rpy="0 0 0" />
 
     <!-- ECM Link 06 -->
     <xacro:ecm_visual_link
         link_name="ecm_06"
         material_name="ecm_material_06"
-        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_06.stl"
+        mesh_file="package://leonardo_description/endoscopic_camera_manipulator/meshes/stl/ecm_06.stl"
         visual_rpy="0 0 0" />
 
     <!-- ECM Link 07 -->
     <xacro:ecm_visual_link
         link_name="ecm_07"
         material_name="ecm_material_07"
-        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_07.stl"
+        mesh_file="package://leonardo_description/endoscopic_camera_manipulator/meshes/stl/ecm_07.stl"
         visual_rpy="0 0 0" />
 
     <!-- ECM Link 08：保留原始模型坐标旋转 -->
     <xacro:ecm_visual_link
         link_name="ecm_08"
         material_name="ecm_material_08"
-        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_08.stl"
+        mesh_file="package://leonardo_description/endoscopic_camera_manipulator/meshes/stl/ecm_08.stl"
         visual_rpy="${pi} ${pi/2.0} 0" />
 
     <!-- ECM Link 09 -->
     <xacro:ecm_visual_link
         link_name="ecm_09"
         material_name="ecm_material_09"
-        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_09.stl"
+        mesh_file="package://leonardo_description/endoscopic_camera_manipulator/meshes/stl/ecm_09.stl"
         visual_rpy="0 0 0" />
 
     <!-- ECM Link 10：保留原始模型坐标旋转 -->
     <xacro:ecm_visual_link
         link_name="ecm_10"
         material_name="ecm_material_10"
-        mesh_file="package://leonardo_description/patient_side/endoscope_arm/meshes/stl/ecm_10.stl"
+        mesh_file="package://leonardo_description/endoscopic_camera_manipulator/meshes/stl/ecm_10.stl"
         visual_rpy="${pi} ${pi/2.0} 0" />
 
 
