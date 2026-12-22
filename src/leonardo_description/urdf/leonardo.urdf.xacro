@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="leonardo">
 
-    <!-- ==================== 导入 主手 ==================== -->
+    <!-- ==================== 导入 omega_7 主手 ==================== -->
     <xacro:include
-        filename="$(find leonardo_description)/master_tool_manipulator/urdf/99_mtm.urdf.xacro" />
+        filename="$(find leonardo_description)/master_tool_manipulator/omega_7/urdf/omega_7.urdf.xacro" />
 
     <!-- ==================== 导入 手术内窥镜  ==================== -->
     <xacro:include

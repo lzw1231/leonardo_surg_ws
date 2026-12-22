@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="omega_7_urdf">
+
+    <!-- ============================================================ -->
+    <!-- Omega 7 模型文件导入                                          -->
+    <!-- ============================================================ -->
+
+    <!-- 左右主手 Link 定义 -->
+    <xacro:include filename="omega_7_links.xacro" />
+
+    <!-- 左右主手 Joint 定义 -->
+    <xacro:include filename="omega_7_joints.xacro" />
+
+    <!-- 左右主手 ros2_control 硬件接口定义 -->
+    <xacro:include filename="omega_7_ros2_control.xacro" />
+
+</robot>

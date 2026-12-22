@@ -1,0 +1,146 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="omega_7_ros2_control">
+
+    <!-- ============================================================ -->
+    <!-- Omega 7：左右主手 ros2_control 定义                           -->
+    <!-- ============================================================ -->
+
+    <!-- ============================================================ -->
+    <!-- 左侧 Omega 7 主手                                              -->
+    <!-- ============================================================ -->
+
+    <ros2_control name="omega_7_left_ros2_ctrl" type="system">
+
+        <hardware>
+            <plugin>leonardo_hardware/Omega7LeftHardware</plugin>
+
+            <!-- 左侧 Omega 7 设备序列号 -->
+            <param name="interface_serial_number">40819</param>
+
+            <!-- 左侧惯性矩阵状态接口前缀 -->
+            <param name="inertia_interface_name">omega_7_left_inertia</param>
+        </hardware>
+
+        <!-- 关节顺序固定为 X、Y、Z、Roll、Pitch、Yaw、Gripper -->
+
+        <joint name="omega_7_left_x">
+            <command_interface name="effort" />
+            <state_interface name="position" />
+            <state_interface name="velocity" />
+            <state_interface name="effort" />
+        </joint>
+
+        <joint name="omega_7_left_y">
+            <command_interface name="effort" />
+            <state_interface name="position" />
+            <state_interface name="velocity" />
+            <state_interface name="effort" />
+        </joint>
+
+        <joint name="omega_7_left_z">
+            <command_interface name="effort" />
+            <state_interface name="position" />
+            <state_interface name="velocity" />
+            <state_interface name="effort" />
+        </joint>
+
+        <joint name="omega_7_left_roll">
+            <command_interface name="effort" />
+            <state_interface name="position" />
+            <state_interface name="velocity" />
+            <state_interface name="effort" />
+        </joint>
+
+        <joint name="omega_7_left_pitch">
+            <command_interface name="effort" />
+            <state_interface name="position" />
+            <state_interface name="velocity" />
+            <state_interface name="effort" />
+        </joint>
+
+        <joint name="omega_7_left_yaw">
+            <command_interface name="effort" />
+            <state_interface name="position" />
+            <state_interface name="velocity" />
+            <state_interface name="effort" />
+        </joint>
+
+        <joint name="omega_7_left_gripper">
+            <command_interface name="effort" />
+            <state_interface name="position" />
+            <state_interface name="velocity" />
+            <state_interface name="effort" />
+        </joint>
+
+    </ros2_control>
+
+
+    <!-- ============================================================ -->
+    <!-- 右侧 Omega 7 主手                                              -->
+    <!-- ============================================================ -->
+
+    <ros2_control name="omega_7_right_ros2_ctrl" type="system">
+
+        <hardware>
+            <plugin>leonardo_hardware/Omega7RightHardware</plugin>
+
+            <!-- 右侧 Omega 7 设备序列号 -->
+            <param name="interface_serial_number">40619</param>
+
+            <!-- 右侧惯性矩阵状态接口前缀 -->
+            <param name="inertia_interface_name">omega_7_right_inertia</param>
+        </hardware>
+
+        <!-- 关节顺序固定为 X、Y、Z、Roll、Pitch、Yaw、Gripper -->
+
+        <joint name="omega_7_right_x">
+            <command_interface name="effort" />
+            <state_interface name="position" />
+            <state_interface name="velocity" />
+            <state_interface name="effort" />
+        </joint>
+
+        <joint name="omega_7_right_y">
+            <command_interface name="effort" />
+            <state_interface name="position" />
+            <state_interface name="velocity" />
+            <state_interface name="effort" />
+        </joint>
+
+        <joint name="omega_7_right_z">
+            <command_interface name="effort" />
+            <state_interface name="position" />
+            <state_interface name="velocity" />
+            <state_interface name="effort" />
+        </joint>
+
+        <joint name="omega_7_right_roll">
+            <command_interface name="effort" />
+            <state_interface name="position" />
+            <state_interface name="velocity" />
+            <state_interface name="effort" />
+        </joint>
+
+        <joint name="omega_7_right_pitch">
+            <command_interface name="effort" />
+            <state_interface name="position" />
+            <state_interface name="velocity" />
+            <state_interface name="effort" />
+        </joint>
+
+        <joint name="omega_7_right_yaw">
+            <command_interface name="effort" />
+            <state_interface name="position" />
+            <state_interface name="velocity" />
+            <state_interface name="effort" />
+        </joint>
+
+        <joint name="omega_7_right_gripper">
+            <command_interface name="effort" />
+            <state_interface name="position" />
+            <state_interface name="velocity" />
+            <state_interface name="effort" />
+        </joint>
+
+    </ros2_control>
+</robot>

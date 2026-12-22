@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<library path="leonardo_hardware">
+
+    <class
+        name="leonardo_hardware/Omega7LeftHardware"
+        type="leonardo_hardware::Omega7LeftHardware"
+        base_class_type="hardware_interface::SystemInterface">
+
+        <description>
+            Force Dimension Omega 7 left master device hardware interface.
+        </description>
+
+    </class>
+
+    <class
+        name="leonardo_hardware/Omega7RightHardware"
+        type="leonardo_hardware::Omega7RightHardware"
+        base_class_type="hardware_interface::SystemInterface">
+
+        <description>
+            Force Dimension Omega 7 right master device hardware interface.
+        </description>
+
+    </class>
+
+</library>

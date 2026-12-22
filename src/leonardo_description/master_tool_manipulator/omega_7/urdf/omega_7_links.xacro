@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="omega_7_links">
+
+    <!-- ============================================================ -->
+    <!-- Omega 7：左右主手 Link 定义                                    -->
+    <!-- ============================================================ -->
+
+
+    <!-- ==================== 左侧 Omega 7 ========================== -->
+
+    <link name="omega_7_left_base" />
+
+    <link name="omega_7_left_x_link" />
+
+    <link name="omega_7_left_y_link" />
+
+    <link name="omega_7_left_z_link" />
+
+    <link name="omega_7_left_roll_link" />
+
+    <link name="omega_7_left_pitch_link" />
+
+    <link name="omega_7_left_yaw_link" />
+
+    <link name="omega_7_left_ee" />
+
+    <link name="omega_7_left_gripper_link" />
+
+
+    <!-- ==================== 右侧 Omega 7 ========================== -->
+
+    <link name="omega_7_right_base" />
+
+    <link name="omega_7_right_x_link" />
+
+    <link name="omega_7_right_y_link" />
+
+    <link name="omega_7_right_z_link" />
+
+    <link name="omega_7_right_roll_link" />
+
+    <link name="omega_7_right_pitch_link" />
+
+    <link name="omega_7_right_yaw_link" />
+
+    <link name="omega_7_right_ee" />
+
+    <link name="omega_7_right_gripper_link" />
+
+</robot>

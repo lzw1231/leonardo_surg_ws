@@ -622,7 +622,6 @@
     <joint name="snake_1_joint_18_to_19" type="fixed">
         <parent link="snake_1_18" />
         <child link="snake_1_19" />
-        <!-- 核心修复：改为 0.0013，防止出现双负号 -->
         <origin xyz="0.0013 0 0" rpy="0 0 0" />
     </joint>
 

@@ -1,0 +1,168 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="omega_7_joints">
+
+    <!-- ============================================================ -->
+    <!-- Omega 7：左右主手 Joint 定义                                   -->
+    <!-- ============================================================ -->
+
+
+    <!-- ============================================================ -->
+    <!-- 左侧 Omega 7 主手                                              -->
+    <!-- ============================================================ -->
+
+    <!-- X：沿基座坐标系 X 轴平移 -->
+    <joint name="omega_7_left_x" type="prismatic">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <parent link="omega_7_left_base" />
+        <child link="omega_7_left_x_link" />
+        <axis xyz="1 0 0" />
+        <limit lower="-2" upper="2" effort="12" velocity="2.0" />
+    </joint>
+
+    <!-- Y：沿局部坐标系 Y 轴平移 -->
+    <joint name="omega_7_left_y" type="prismatic">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <parent link="omega_7_left_x_link" />
+        <child link="omega_7_left_y_link" />
+        <axis xyz="0 1 0" />
+        <limit lower="-2" upper="2" effort="12" velocity="2.0" />
+    </joint>
+
+    <!-- Z：沿局部坐标系 Z 轴平移 -->
+    <joint name="omega_7_left_z" type="prismatic">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <parent link="omega_7_left_y_link" />
+        <child link="omega_7_left_z_link" />
+        <axis xyz="0 0 1" />
+        <limit lower="-2" upper="2" effort="12" velocity="2.0" />
+    </joint>
+
+    <!-- Roll：绕局部坐标系 X 轴旋转 -->
+    <joint name="omega_7_left_roll" type="revolute">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <parent link="omega_7_left_z_link" />
+        <child link="omega_7_left_roll_link" />
+        <axis xyz="1 0 0" />
+        <limit lower="${-pi}" upper="${pi}" effort="0.4" velocity="10.0" />
+    </joint>
+
+    <!-- Pitch：绕局部坐标系 Y 轴旋转 -->
+    <joint name="omega_7_left_pitch" type="revolute">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <parent link="omega_7_left_roll_link" />
+        <child link="omega_7_left_pitch_link" />
+        <axis xyz="0 1 0" />
+        <limit lower="${-pi}" upper="${pi}" effort="0.4" velocity="10.0" />
+    </joint>
+
+    <!-- Yaw：绕局部坐标系 Z 轴旋转 -->
+    <joint name="omega_7_left_yaw" type="revolute">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <parent link="omega_7_left_pitch_link" />
+        <child link="omega_7_left_yaw_link" />
+        <axis xyz="0 0 1" />
+        <limit lower="${-pi}" upper="${pi}" effort="0.4" velocity="10.0" />
+    </joint>
+
+    <!-- 末端固定连接 -->
+    <joint name="omega_7_left_tool" type="fixed">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <parent link="omega_7_left_yaw_link" />
+        <child link="omega_7_left_ee" />
+    </joint>
+
+    <!-- Gripper：绕末端局部坐标系 Z 轴旋转 -->
+    <joint name="omega_7_left_gripper" type="revolute">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <parent link="omega_7_left_ee" />
+        <child link="omega_7_left_gripper_link" />
+        <axis xyz="0 0 1" />
+        <limit lower="0.0" upper="${pi / 2}" effort="5.0" velocity="10.0" />
+    </joint>
+
+
+    <!-- ============================================================ -->
+    <!-- 右侧 Omega 7 主手                                              -->
+    <!-- ============================================================ -->
+
+    <!-- X：沿基座坐标系 X 轴平移 -->
+    <joint name="omega_7_right_x" type="prismatic">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <parent link="omega_7_right_base" />
+        <child link="omega_7_right_x_link" />
+        <axis xyz="1 0 0" />
+        <limit lower="-2" upper="2" effort="12" velocity="2.0" />
+    </joint>
+
+    <!-- Y：沿局部坐标系 Y 轴平移 -->
+    <joint name="omega_7_right_y" type="prismatic">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <parent link="omega_7_right_x_link" />
+        <child link="omega_7_right_y_link" />
+        <axis xyz="0 1 0" />
+        <limit lower="-2" upper="2" effort="12" velocity="2.0" />
+    </joint>
+
+    <!-- Z：沿局部坐标系 Z 轴平移 -->
+    <joint name="omega_7_right_z" type="prismatic">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <parent link="omega_7_right_y_link" />
+        <child link="omega_7_right_z_link" />
+        <axis xyz="0 0 1" />
+        <limit lower="-2" upper="2" effort="12" velocity="2.0" />
+    </joint>
+
+    <!-- Roll：绕局部坐标系 X 轴旋转 -->
+    <joint name="omega_7_right_roll" type="revolute">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <parent link="omega_7_right_z_link" />
+        <child link="omega_7_right_roll_link" />
+        <axis xyz="1 0 0" />
+        <limit lower="${-pi}" upper="${pi}" effort="0.4" velocity="10.0" />
+    </joint>
+
+    <!-- Pitch：绕局部坐标系 Y 轴旋转 -->
+    <joint name="omega_7_right_pitch" type="revolute">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <parent link="omega_7_right_roll_link" />
+        <child link="omega_7_right_pitch_link" />
+        <axis xyz="0 1 0" />
+        <limit lower="${-pi}" upper="${pi}" effort="0.4" velocity="10.0" />
+    </joint>
+
+    <!-- Yaw：绕局部坐标系 Z 轴旋转 -->
+    <joint name="omega_7_right_yaw" type="revolute">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <parent link="omega_7_right_pitch_link" />
+        <child link="omega_7_right_yaw_link" />
+        <axis xyz="0 0 1" />
+        <limit lower="${-pi}" upper="${pi}" effort="0.4" velocity="10.0" />
+    </joint>
+
+    <!-- 末端固定连接 -->
+    <joint name="omega_7_right_tool" type="fixed">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <parent link="omega_7_right_yaw_link" />
+        <child link="omega_7_right_ee" />
+    </joint>
+
+    <!-- Gripper：绕末端局部坐标系 Z 轴旋转 -->
+    <joint name="omega_7_right_gripper" type="revolute">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <parent link="omega_7_right_ee" />
+        <child link="omega_7_right_gripper_link" />
+        <axis xyz="0 0 1" />
+        <limit lower="0.0" upper="${pi / 2}" effort="5.0" velocity="10.0" />
+    </joint>
+
+
+    <!-- ============================================================ -->
+    <!-- 左右主手基座连接                                                -->
+    <!-- ============================================================ -->
+
+    <joint name="omega_7_left_to_right_base" type="fixed">
+        <origin xyz="0 0.1 0.0" rpy="0 0 0" />
+        <parent link="omega_7_left_base" />
+        <child link="omega_7_right_base" />
+    </joint>
+</robot>
