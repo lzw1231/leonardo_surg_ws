@@ -1,0 +1,210 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="psm_ros2_control">
+
+    <!-- ==================== Snake 1 公转关节 ros2_control ==================== -->
+    <ros2_control name="snake_1_system" type="system">
+
+        <hardware>
+            <plugin>your_hardware_interface/YourHardwareInterface</plugin>
+        </hardware>
+
+        <!-- Link 03 公转关节 -->
+        <joint name="snake_1_joint_03_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 04 公转关节 -->
+        <joint name="snake_1_joint_04_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 07 公转关节 -->
+        <joint name="snake_1_joint_07_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 08 公转关节 -->
+        <joint name="snake_1_joint_08_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 11 公转关节 -->
+        <joint name="snake_1_joint_11_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 12 公转关节 -->
+        <joint name="snake_1_joint_12_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 13 公转关节 -->
+        <joint name="snake_1_joint_13_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 14 公转关节 -->
+        <joint name="snake_1_joint_14_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 17-18 旋转关节 -->
+        <joint name="snake_1_joint_17_18">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 20-21 旋转关节 -->
+        <joint name="snake_1_joint_20_21">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+    </ros2_control>
+
+
+    <!-- ==================== Snake 2 公转关节 ros2_control ==================== -->
+    <ros2_control name="snake_2_system" type="system">
+
+        <hardware>
+            <plugin>your_hardware_interface/YourHardwareInterface</plugin>
+        </hardware>
+
+        <!-- Link 03 公转关节 -->
+        <joint name="snake_2_joint_03_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 04 公转关节 -->
+        <joint name="snake_2_joint_04_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 07 公转关节 -->
+        <joint name="snake_2_joint_07_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 08 公转关节 -->
+        <joint name="snake_2_joint_08_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 11 公转关节 -->
+        <joint name="snake_2_joint_11_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 12 公转关节 -->
+        <joint name="snake_2_joint_12_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 13 公转关节 -->
+        <joint name="snake_2_joint_13_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 14 公转关节 -->
+        <joint name="snake_2_joint_14_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 17-18 旋转关节 -->
+        <joint name="snake_2_joint_17_18">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 20-21 旋转关节 -->
+        <joint name="snake_2_joint_20_21">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+    </ros2_control>
+
+    <!-- ==================== Snake 3 公转关节 ros2_control ==================== -->
+    <ros2_control name="snake_3_system" type="system">
+
+        <hardware>
+            <plugin>your_hardware_interface/YourHardwareInterface</plugin>
+        </hardware>
+
+        <!-- Link 03 公转关节 -->
+        <joint name="snake_3_joint_03_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 04 公转关节 -->
+        <joint name="snake_3_joint_04_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 07 公转关节 -->
+        <joint name="snake_3_joint_07_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 08 公转关节 -->
+        <joint name="snake_3_joint_08_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 11 公转关节 -->
+        <joint name="snake_3_joint_11_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 12 公转关节 -->
+        <joint name="snake_3_joint_12_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 13 公转关节 -->
+        <joint name="snake_3_joint_13_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 14 公转关节 -->
+        <joint name="snake_3_joint_14_orbit">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 17-18 旋转关节 -->
+        <joint name="snake_3_joint_17_18">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <!-- Link 20-21 旋转关节 -->
+        <joint name="snake_3_joint_20_21">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+    </ros2_control>
+
+
+</robot>

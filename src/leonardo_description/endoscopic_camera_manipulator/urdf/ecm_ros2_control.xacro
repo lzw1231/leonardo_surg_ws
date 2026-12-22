@@ -8,72 +8,52 @@
     <ros2_control name="ECMSystem" type="system">
 
         <hardware>
-            <!-- ECM 从臂硬件接口插件 -->
             <plugin>leonardo_hardware/EndoscopeArmHardware</plugin>
-
-            <!-- CAN 通信参数 -->
-            <param name="can_interface">can0</param>
-            <param name="can_id">1</param>
-
-            <!-- 设备标识 -->
-            <param name="arm_name">ecm</param>
         </hardware>
-
 
         <!-- ======================================================== -->
         <!-- 1. ECM 02 公转关节                                       -->
         <!-- ======================================================== -->
-
         <joint name="ecm_joint_02_orbit">
             <command_interface name="position" />
             <state_interface name="position" />
         </joint>
 
-
         <!-- ======================================================== -->
         <!-- 2. ECM 03 公转关节                                       -->
         <!-- ======================================================== -->
-
         <joint name="ecm_joint_03_orbit">
             <command_interface name="position" />
             <state_interface name="position" />
         </joint>
 
-
         <!-- ======================================================== -->
         <!-- 3. ECM 06 公转关节                                       -->
         <!-- ======================================================== -->
-
         <joint name="ecm_joint_06_orbit">
             <command_interface name="position" />
             <state_interface name="position" />
         </joint>
 
-
         <!-- ======================================================== -->
         <!-- 4. ECM 07 公转关节                                       -->
         <!-- ======================================================== -->
-
         <joint name="ecm_joint_07_orbit">
             <command_interface name="position" />
             <state_interface name="position" />
         </joint>
 
-
         <!-- ======================================================== -->
         <!-- 5. ECM 08 公转关节                                       -->
         <!-- ======================================================== -->
-
         <joint name="ecm_joint_08_orbit">
             <command_interface name="position" />
             <state_interface name="position" />
         </joint>
 
-
         <!-- ======================================================== -->
         <!-- 6. ECM 09 公转关节                                       -->
         <!-- ======================================================== -->
-
         <joint name="ecm_joint_09_orbit">
             <command_interface name="position" />
             <state_interface name="position" />

@@ -14,7 +14,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/00.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="0 1.570796326795 -1.570796326795" />
+            <origin xyz="0 0 0" rpy="0 ${pi/2.0} -${pi/2.0}" />
             <material name="snake_2_link00">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.00000000} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.00000000} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.00000000} 1.0" />
@@ -29,7 +29,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/01.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="0 0 1.570796326795" />
+            <origin xyz="0 0 0" rpy="0 0 ${pi/2.0}" />
             <material name="snake_2_link01">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.04545455} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.04545455} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.04545455} 1.0" />
@@ -44,7 +44,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/02.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="3.14159265359 0 1.570796326795" />
+            <origin xyz="0 0 0" rpy="${pi} 0 ${pi/2.0}" />
             <material name="snake_2_link02">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.09090909} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.09090909} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.09090909} 1.0" />
@@ -59,7 +59,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/03.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="0 0 1.570796326795" />
+            <origin xyz="0 0 0" rpy="0 0 ${pi/2.0}" />
             <material name="snake_2_link03">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.13636364} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.13636364} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.13636364} 1.0" />
@@ -74,7 +74,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/04.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="0 1.570796326795 1.570796326795" />
+            <origin xyz="0 0 0" rpy="0 ${pi/2.0} ${pi/2.0}" />
             <material name="snake_2_link04">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.18181818} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.18181818} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.18181818} 1.0" />
@@ -89,7 +89,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/05.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="0 0 1.570796326795" />
+            <origin xyz="0 0 0" rpy="0 0 ${pi/2.0}" />
             <material name="snake_2_link05">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.22727273} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.22727273} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.22727273} 1.0" />
@@ -104,7 +104,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/06.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="0 0 1.570796326795" />
+            <origin xyz="0 0 0" rpy="0 0 ${pi/2.0}" />
             <material name="snake_2_link06">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.27272727} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.27272727} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.27272727} 1.0" />
@@ -119,7 +119,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/07.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="3.14159265359 0 1.570796326795" />
+            <origin xyz="0 0 0" rpy="${pi} 0 ${pi/2.0}" />
             <material name="snake_2_link07">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.31818182} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.31818182} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.31818182} 1.0" />
@@ -134,7 +134,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/08.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="3.14159265359 1.570796326795 1.570796326795" />
+            <origin xyz="0 0 0" rpy="${pi} ${pi/2.0} ${pi/2.0}" />
             <material name="snake_2_link08">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.36363636} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.36363636} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.36363636} 1.0" />
@@ -149,7 +149,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/09.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="3.14159265359 0 1.570796326795" />
+            <origin xyz="0 0 0" rpy="${pi} 0 ${pi/2.0}" />
             <material name="snake_2_link09">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.40909091} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.40909091} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.40909091} 1.0" />
@@ -164,7 +164,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/10.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="0 0 1.570796326795" />
+            <origin xyz="0 0 0" rpy="0 0 ${pi/2.0}" />
             <material name="snake_2_link10">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.45454545} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.45454545} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.45454545} 1.0" />
@@ -179,7 +179,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/11.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="0 0 1.570796326795" />
+            <origin xyz="0 0 0" rpy="0 0 ${pi/2.0}" />
             <material name="snake_2_link11">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.50000000} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.50000000} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.50000000} 1.0" />
@@ -194,7 +194,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/12.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="0 1.570796326795 1.570796326795" />
+            <origin xyz="0 0 0" rpy="0 ${pi/2.0} ${pi/2.0}" />
             <material name="snake_2_link12">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.54545455} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.54545455} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.54545455} 1.0" />
@@ -209,7 +209,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/13.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="0 0 1.570796326795" />
+            <origin xyz="0 0 0" rpy="0 0 ${pi/2.0}" />
             <material name="snake_2_link13">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.59090909} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.59090909} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.59090909} 1.0" />
@@ -224,7 +224,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/14.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="0 1.570796326795 1.570796326795" />
+            <origin xyz="0 0 0" rpy="0 ${pi/2.0} ${pi/2.0}" />
             <material name="snake_2_link14">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.63636364} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.63636364} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.63636364} 1.0" />
@@ -239,7 +239,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/15.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="0 0 1.570796326795" />
+            <origin xyz="0 0 0" rpy="0 0 ${pi/2.0}" />
             <material name="snake_2_link15">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.68181818} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.68181818} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.68181818} 1.0" />
@@ -254,7 +254,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/16.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="0 0 1.570796326795" />
+            <origin xyz="0 0 0" rpy="0 0 ${pi/2.0}" />
             <material name="snake_2_link16">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.72727273} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.72727273} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.72727273} 1.0" />
@@ -269,7 +269,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/17.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="0 0 3.14159265359" />
+            <origin xyz="0 0 0" rpy="0 0 ${pi}" />
             <material name="snake_2_link17">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.77272727} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.77272727} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.77272727} 1.0" />
@@ -299,7 +299,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/19.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="1.570796326795 0 1.570796326795" />
+            <origin xyz="0 0 0" rpy="${pi/2.0} 0 ${pi/2.0}" />
             <material name="snake_2_link19">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.86363636} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.86363636} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.86363636} 1.0" />
@@ -314,7 +314,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/20.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 -0.004" rpy="1.570796326795 0 1.570796326795" />
+            <origin xyz="0 0 -0.004" rpy="${pi/2.0} 0 ${pi/2.0}" />
             <material name="snake_2_link20">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.90909091} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.90909091} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.90909091} 1.0" />
@@ -329,7 +329,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/21.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="1.570796326795 0 1.570796326795" />
+            <origin xyz="0 0 0" rpy="${pi/2.0} 0 ${pi/2.0}" />
             <material name="snake_2_link21">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 0.95454545} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 0.95454545} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 0.95454545} 1.0" />
@@ -344,7 +344,7 @@
                 <mesh filename="package://leonardo_description/patient_side_manipulator/meshes/stl/22.stl"
                     scale="0.001 0.001 0.001" />
             </geometry>
-            <origin xyz="0 0 0" rpy="1.570796326795 3.14159265359 1.570796326795" />
+            <origin xyz="0 0 0" rpy="${pi/2.0} ${pi} ${pi/2.0}" />
             <material name="snake_2_link22">
                 <color
                     rgba="${snake_2_palette.snake_2_start_r + (snake_2_palette.snake_2_end_r - snake_2_palette.snake_2_start_r) * 1.00000000} ${snake_2_palette.snake_2_start_g + (snake_2_palette.snake_2_end_g - snake_2_palette.snake_2_start_g) * 1.00000000} ${snake_2_palette.snake_2_start_b + (snake_2_palette.snake_2_end_b - snake_2_palette.snake_2_start_b) * 1.00000000} 1.0" />
