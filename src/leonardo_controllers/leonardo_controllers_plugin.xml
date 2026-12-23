@@ -1,0 +1,21 @@
+<library path="leonardo_controllers">
+
+    <class
+        name="leonardo_controllers/Omega7LeftStateController"
+        type="leonardo_controllers::Omega7LeftStateController"
+        base_class_type="controller_interface::ChainableControllerInterface">
+        <description>
+            Omega 7 左侧主手状态控制器。
+        </description>
+    </class>
+
+    <class
+        name="leonardo_controllers/Omega7RightStateController"
+        type="leonardo_controllers::Omega7RightStateController"
+        base_class_type="controller_interface::ChainableControllerInterface">
+        <description>
+            Omega 7 右侧主手状态控制器。
+        </description>
+    </class>
+
+</library>

@@ -75,13 +75,6 @@ Omega7BaseHardware::on_init(const hardware_interface::HardwareComponentInterface
         return hardware_interface::CallbackReturn::ERROR;
     }
 
-    // 初始化状态和命令缓存。
-    hw_states_position_.fill(INITIAL_VALUE);
-    hw_states_velocity_.fill(INITIAL_VALUE);
-    hw_states_effort_.fill(INITIAL_VALUE);
-    hw_states_inertia_.fill(INITIAL_VALUE);
-    hw_commands_effort_.fill(INITIAL_VALUE);
-
     RCLCPP_INFO(logger_, "Omega 7 %s hardware interface initialized.", side_.c_str());
 
     return hardware_interface::CallbackReturn::SUCCESS;

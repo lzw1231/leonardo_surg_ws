@@ -1,6 +1,15 @@
 controller_manager:
   ros__parameters:
-    update_rate: 200
+    update_rate: 100
 
+    # Joint State Broadcaster
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
+
+    # Omega 7 左侧状态控制器
+    omega_7_left_state_controller:
+      type: leonardo_controllers/Omega7LeftStateController
+
+    # Omega 7 右侧状态控制器
+    omega_7_right_state_controller:
+      type: leonardo_controllers/Omega7RightStateController

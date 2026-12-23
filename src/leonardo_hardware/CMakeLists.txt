@@ -33,7 +33,6 @@ find_package(fd_vendor REQUIRED)
 add_library(${PROJECT_NAME} SHARED
 
   src/master_tool_manipulator/omega_7/base/omega7_base_hardware.cpp
-
   src/master_tool_manipulator/omega_7/hands/omega7_left_hardware.cpp
   src/master_tool_manipulator/omega_7/hands/omega7_right_hardware.cpp
 
