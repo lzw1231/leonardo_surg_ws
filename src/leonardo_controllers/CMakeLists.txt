@@ -1,5 +1,4 @@
-
-cmake_minimum_required(VERSION 3.22)
+cmake_minimum_required(VERSION 3.28)
 project(leonardo_controllers)
 
 # ============================================================
@@ -24,6 +23,8 @@ find_package(hardware_interface REQUIRED)
 find_package(pluginlib REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclcpp_lifecycle REQUIRED)
+find_package(realtime_tools REQUIRED)
+find_package(std_msgs REQUIRED)
 
 # ============================================================
 # 生成共享库
@@ -31,14 +32,23 @@ find_package(rclcpp_lifecycle REQUIRED)
 
 add_library(${PROJECT_NAME} SHARED
 
-  # Omega 7 公共状态控制器
+  src/endoscopic_camera_manipulator/ecm1_controller.cpp
+
   src/master_tool_manipulator/omega_7/base/omega7_base_state_controller.cpp
 
-  # Omega 7 左侧状态控制器
   src/master_tool_manipulator/omega_7/hands/omega7_left_state_controller.cpp
 
-  # Omega 7 右侧状态控制器
   src/master_tool_manipulator/omega_7/hands/omega7_right_state_controller.cpp
+
+  src/patient_side_manipulator/base/psm_base_controller.cpp
+
+  src/patient_side_manipulator/psm/psm1_controller.cpp
+
+  src/patient_side_manipulator/psm/psm2_controller.cpp
+
+  src/patient_side_manipulator/psm/psm3_controller.cpp
+
+  src/teleop_controllers/teleop_command_router/teleop_command_router.cpp
 )
 
 # ============================================================
@@ -81,6 +91,8 @@ ament_target_dependencies(${PROJECT_NAME}
   pluginlib
   rclcpp
   rclcpp_lifecycle
+  realtime_tools
+  std_msgs
 )
 
 # ============================================================
@@ -129,6 +141,8 @@ ament_export_dependencies(
   pluginlib
   rclcpp
   rclcpp_lifecycle
+  realtime_tools
+  std_msgs
 )
 
 # ============================================================

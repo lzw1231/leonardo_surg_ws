@@ -67,9 +67,7 @@ def generate_launch_description():
     )
 
     # 等待脚踏板发布 Ready = true。
-    #
-    # 脚踏板 Ready Publisher 使用 Reliable + Transient Local QoS，
-    # 因此即使订阅者晚于发布者启动，也能收到已经发布的状态。
+    # Ready Publisher 使用 Reliable + Transient Local QoS。
     pedal_ready_waiter = ExecuteProcess(
         cmd=[
             "ros2",
@@ -86,11 +84,6 @@ def generate_launch_description():
     )
 
     # 脚踏板进程退出时，终止整个 Launch。
-    #
-    # 包括：
-    # 1. USB 设备初始化失败；
-    # 2. USB 设备运行过程中断开；
-    # 3. 脚踏板节点意外退出。
     on_pedal_exit = RegisterEventHandler(
         OnProcessExit(
             target_action=foot_pedal_node,
@@ -117,6 +110,9 @@ def generate_launch_description():
         executable="robot_state_publisher",
         output="screen",
         parameters=[robot_description],
+        remappings=[
+            ("robot_description", "/leonardo/robot_description"),
+        ],
     )
 
     # ================================================================
@@ -142,7 +138,7 @@ def generate_launch_description():
             controller_config_file,
         ],
         remappings=[
-            ("~/robot_description", "/robot_description"),
+            ("robot_description", "/leonardo/robot_description"),
         ],
         output="screen",
     )
@@ -151,7 +147,7 @@ def generate_launch_description():
     # 6. 控制器加载
     # ================================================================
 
-    # 6.1 加载 Joint State Broadcaster
+    # 6.1 Joint State Broadcaster
     joint_state_broadcaster_spawner = ExecuteProcess(
         cmd=[
             "ros2",
@@ -164,7 +160,7 @@ def generate_launch_description():
         output="screen",
     )
 
-    # 6.2 加载左侧 Omega 7 状态控制器
+    # 6.2 左侧 Omega 7 状态控制器
     omega_7_left_controller_spawner = ExecuteProcess(
         cmd=[
             "ros2",
@@ -177,7 +173,7 @@ def generate_launch_description():
         output="screen",
     )
 
-    # 6.3 加载右侧 Omega 7 状态控制器
+    # 6.3 右侧 Omega 7 状态控制器
     omega_7_right_controller_spawner = ExecuteProcess(
         cmd=[
             "ros2",
@@ -190,7 +186,7 @@ def generate_launch_description():
         output="screen",
     )
 
-    # 6.4 统一激活三个控制器
+    # 6.4 激活三个上游控制器
     activate_controllers = ExecuteProcess(
         cmd=[
             "ros2",
@@ -201,6 +197,81 @@ def generate_launch_description():
             "omega_7_left_state_controller",
             "omega_7_right_state_controller",
             "--strict",
+        ],
+        output="screen",
+    )
+
+    # ------------------------------------------------
+    # 6.5 ECM1 控制器
+    # ------------------------------------------------
+
+    ecm1_controller_spawner = ExecuteProcess(
+        cmd=[
+            "ros2",
+            "run",
+            "controller_manager",
+            "spawner",
+            "ecm1_controller",
+        ],
+        output="screen",
+    )
+
+    # ------------------------------------------------
+    # 6.6 PSM1 控制器
+    # ------------------------------------------------
+
+    psm1_controller_spawner = ExecuteProcess(
+        cmd=[
+            "ros2",
+            "run",
+            "controller_manager",
+            "spawner",
+            "psm1_controller",
+        ],
+        output="screen",
+    )
+
+    # ------------------------------------------------
+    # 6.7 PSM2 控制器
+    # ------------------------------------------------
+
+    psm2_controller_spawner = ExecuteProcess(
+        cmd=[
+            "ros2",
+            "run",
+            "controller_manager",
+            "spawner",
+            "psm2_controller",
+        ],
+        output="screen",
+    )
+
+    # ------------------------------------------------
+    # 6.8 PSM3 控制器
+    # ------------------------------------------------
+
+    psm3_controller_spawner = ExecuteProcess(
+        cmd=[
+            "ros2",
+            "run",
+            "controller_manager",
+            "spawner",
+            "psm3_controller",
+        ],
+        output="screen",
+    )
+
+    # ------------------------------------------------
+    # 6.9 Teleop Command Router
+    # ------------------------------------------------
+
+    teleop_command_router_spawner = ExecuteProcess(
+        cmd=[
+            "ros2",
+            "run",
+            "controller_manager",
+            "spawner",
+            "teleop_command_router",
         ],
         output="screen",
     )
@@ -219,7 +290,7 @@ def generate_launch_description():
         )
     )
 
-    # Joint State Broadcaster 加载完成后，加载左侧控制器。
+    # Joint State Broadcaster 加载完成后，加载左侧 Omega 7。
     on_joint_state_broadcaster_exit = RegisterEventHandler(
         OnProcessExit(
             target_action=joint_state_broadcaster_spawner,
@@ -229,7 +300,7 @@ def generate_launch_description():
         )
     )
 
-    # 左侧控制器加载完成后，加载右侧控制器。
+    # 左侧 Omega 7 加载完成后，加载右侧 Omega 7。
     on_left_controller_exit = RegisterEventHandler(
         OnProcessExit(
             target_action=omega_7_left_controller_spawner,
@@ -239,12 +310,70 @@ def generate_launch_description():
         )
     )
 
-    # 右侧控制器加载完成后，统一激活。
+    # 右侧 Omega 7 加载完成后，激活三个上游控制器。
     on_right_controller_exit = RegisterEventHandler(
         OnProcessExit(
             target_action=omega_7_right_controller_spawner,
             on_exit=[
                 activate_controllers,
+            ],
+        )
+    )
+
+    # 三个上游控制器激活完成后，加载 ECM1。
+    on_activate_controllers_exit = RegisterEventHandler(
+        OnProcessExit(
+            target_action=activate_controllers,
+            on_exit=[
+                LogInfo(
+                    msg="[INFO] Upstream controllers activated. "
+                    "Starting ECM1Controller."
+                ),
+                ecm1_controller_spawner,
+            ],
+        )
+    )
+
+    # ECM1 加载完成后，加载 PSM1。
+    on_ecm1_controller_exit = RegisterEventHandler(
+        OnProcessExit(
+            target_action=ecm1_controller_spawner,
+            on_exit=[
+                psm1_controller_spawner,
+            ],
+        )
+    )
+
+    # PSM1 加载完成后，加载 PSM2。
+    on_psm1_controller_exit = RegisterEventHandler(
+        OnProcessExit(
+            target_action=psm1_controller_spawner,
+            on_exit=[
+                psm2_controller_spawner,
+            ],
+        )
+    )
+
+    # PSM2 加载完成后，加载 PSM3。
+    on_psm2_controller_exit = RegisterEventHandler(
+        OnProcessExit(
+            target_action=psm2_controller_spawner,
+            on_exit=[
+                psm3_controller_spawner,
+            ],
+        )
+    )
+
+    # PSM3 加载完成后，加载并激活 TeleopCommandRouter。
+    on_psm3_controller_exit = RegisterEventHandler(
+        OnProcessExit(
+            target_action=psm3_controller_spawner,
+            on_exit=[
+                LogInfo(
+                    msg="[INFO] ECM1 and all PSM controllers loaded. "
+                    "Starting TeleopCommandRouter."
+                ),
+                teleop_command_router_spawner,
             ],
         )
     )
@@ -260,11 +389,16 @@ def generate_launch_description():
                 LogInfo(
                     msg="[INFO] Foot pedal is ready. Starting Omega 7 system."
                 ),
-                # 先注册事件处理器，再启动对应进程。
+                # 注册控制器启动事件处理器。
                 on_controller_manager_started,
                 on_joint_state_broadcaster_exit,
                 on_left_controller_exit,
                 on_right_controller_exit,
+                on_activate_controllers_exit,
+                on_ecm1_controller_exit,
+                on_psm1_controller_exit,
+                on_psm2_controller_exit,
+                on_psm3_controller_exit,
                 # 启动机器人系统。
                 robot_state_publisher_node,
                 rviz_node,

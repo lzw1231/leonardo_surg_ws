@@ -1,6 +1,10 @@
 <?xml version="1.0"?>
 <library path="leonardo_hardware">
 
+    <!-- ================================================================== -->
+    <!-- Omega 7 左侧主手 -->
+    <!-- ================================================================== -->
+
     <class
         name="leonardo_hardware/Omega7LeftHardware"
         type="leonardo_hardware::Omega7LeftHardware"
@@ -12,6 +16,10 @@
 
     </class>
 
+    <!-- ================================================================== -->
+    <!-- Omega 7 右侧主手 -->
+    <!-- ================================================================== -->
+
     <class
         name="leonardo_hardware/Omega7RightHardware"
         type="leonardo_hardware::Omega7RightHardware"
@@ -19,6 +27,66 @@
 
         <description>
             Force Dimension Omega 7 right master device hardware interface.
+        </description>
+
+    </class>
+
+    <!-- ================================================================== -->
+    <!-- ECM 1 -->
+    <!-- ================================================================== -->
+
+    <class
+        name="leonardo_hardware/ECM1HardwareInterface"
+        type="leonardo_hardware::ECM1HardwareInterface"
+        base_class_type="hardware_interface::SystemInterface">
+
+        <description>
+            Endoscopic Camera Manipulator 1 hardware interface.
+        </description>
+
+    </class>
+
+    <!-- ================================================================== -->
+    <!-- PSM 1 -->
+    <!-- ================================================================== -->
+
+    <class
+        name="leonardo_hardware/PSM1HardwareInterface"
+        type="leonardo_hardware::PSM1HardwareInterface"
+        base_class_type="hardware_interface::SystemInterface">
+
+        <description>
+            Patient Side Manipulator 1 hardware interface.
+        </description>
+
+    </class>
+
+    <!-- ================================================================== -->
+    <!-- PSM 2 -->
+    <!-- ================================================================== -->
+
+    <class
+        name="leonardo_hardware/PSM2HardwareInterface"
+        type="leonardo_hardware::PSM2HardwareInterface"
+        base_class_type="hardware_interface::SystemInterface">
+
+        <description>
+            Patient Side Manipulator 2 hardware interface.
+        </description>
+
+    </class>
+
+    <!-- ================================================================== -->
+    <!-- PSM 3 -->
+    <!-- ================================================================== -->
+
+    <class
+        name="leonardo_hardware/PSM3HardwareInterface"
+        type="leonardo_hardware::PSM3HardwareInterface"
+        base_class_type="hardware_interface::SystemInterface">
+
+        <description>
+            Patient Side Manipulator 3 hardware interface.
         </description>
 
     </class>

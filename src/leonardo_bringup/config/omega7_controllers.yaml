@@ -1,15 +1,36 @@
 controller_manager:
   ros__parameters:
-    update_rate: 100
+    update_rate: 200
 
-    # Joint State Broadcaster
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
 
-    # Omega 7 左侧状态控制器
     omega_7_left_state_controller:
       type: leonardo_controllers/Omega7LeftStateController
 
-    # Omega 7 右侧状态控制器
     omega_7_right_state_controller:
       type: leonardo_controllers/Omega7RightStateController
+
+    ecm1_controller:
+      type: leonardo_controllers/ECM1Controller
+
+    psm1_controller:
+      type: leonardo_controllers/PSM1Controller
+
+    psm2_controller:
+      type: leonardo_controllers/PSM2Controller
+
+    psm3_controller:
+      type: leonardo_controllers/PSM3Controller
+
+    teleop_command_router:
+      type: leonardo_controllers/TeleopCommandRouter
+
+teleop_command_router:
+  ros__parameters:
+    pedal_key_event_topic: /leonardo/foot_pedal/pedal_key_event
+
+    left_reference_prefix: omega_7_left_state_controller
+    right_reference_prefix: omega_7_right_state_controller
+
+    teleop_command_topic: /leonardo/teleop/teleop_command

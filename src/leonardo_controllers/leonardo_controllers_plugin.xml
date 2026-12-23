@@ -1,21 +1,116 @@
+<?xml version="1.0"?>
+
 <library path="leonardo_controllers">
+
+    <!-- ====================================================== -->
+    <!-- ECM1 控制器 -->
+    <!-- ====================================================== -->
+
+    <class
+        name="leonardo_controllers/ECM1Controller"
+        type="leonardo_controllers::ECM1Controller"
+        base_class_type="controller_interface::ControllerInterface">
+
+        <description>
+            ECM1 患者侧内窥镜相机机械臂控制器。
+        </description>
+
+    </class>
+
+
+    <!-- ====================================================== -->
+    <!-- Omega 7 左侧状态控制器 -->
+    <!-- ====================================================== -->
 
     <class
         name="leonardo_controllers/Omega7LeftStateController"
         type="leonardo_controllers::Omega7LeftStateController"
         base_class_type="controller_interface::ChainableControllerInterface">
+
         <description>
             Omega 7 左侧主手状态控制器。
         </description>
+
     </class>
+
+
+    <!-- ====================================================== -->
+    <!-- Omega 7 右侧状态控制器 -->
+    <!-- ====================================================== -->
 
     <class
         name="leonardo_controllers/Omega7RightStateController"
         type="leonardo_controllers::Omega7RightStateController"
         base_class_type="controller_interface::ChainableControllerInterface">
+
         <description>
             Omega 7 右侧主手状态控制器。
         </description>
+
+    </class>
+
+
+    <!-- ====================================================== -->
+    <!-- PSM1 控制器 -->
+    <!-- ====================================================== -->
+
+    <class
+        name="leonardo_controllers/PSM1Controller"
+        type="leonardo_controllers::PSM1Controller"
+        base_class_type="controller_interface::ControllerInterface">
+
+        <description>
+            PSM1 患者侧机械臂遥操作控制器。
+        </description>
+
+    </class>
+
+
+    <!-- ====================================================== -->
+    <!-- PSM2 控制器 -->
+    <!-- ====================================================== -->
+
+    <class
+        name="leonardo_controllers/PSM2Controller"
+        type="leonardo_controllers::PSM2Controller"
+        base_class_type="controller_interface::ControllerInterface">
+
+        <description>
+            PSM2 患者侧机械臂遥操作控制器。
+        </description>
+
+    </class>
+
+
+    <!-- ====================================================== -->
+    <!-- PSM3 控制器 -->
+    <!-- ====================================================== -->
+
+    <class
+        name="leonardo_controllers/PSM3Controller"
+        type="leonardo_controllers::PSM3Controller"
+        base_class_type="controller_interface::ControllerInterface">
+
+        <description>
+            PSM3 患者侧机械臂遥操作控制器。
+        </description>
+
+    </class>
+
+
+    <!-- ====================================================== -->
+    <!-- 遥操作指令路由控制器 -->
+    <!-- ====================================================== -->
+
+    <class
+        name="leonardo_controllers/TeleopCommandRouter"
+        type="leonardo_controllers::TeleopCommandRouter"
+        base_class_type="controller_interface::ControllerInterface">
+
+        <description>
+            遥操作指令路由控制器。读取左右 Omega 7 主手参考接口，根据脚踏板事件执行数据映射，并发布最终遥操作指令。
+        </description>
+
     </class>
 
 </library>

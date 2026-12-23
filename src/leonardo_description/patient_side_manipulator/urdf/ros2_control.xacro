@@ -5,7 +5,7 @@
     <ros2_control name="snake_1_system" type="system">
 
         <hardware>
-            <plugin>your_hardware_interface/YourHardwareInterface</plugin>
+            <plugin>leonardo_hardware/PSM1HardwareInterface</plugin>
         </hardware>
 
         <!-- Link 03 公转关节 -->
@@ -67,6 +67,25 @@
             <command_interface name="position" />
             <state_interface name="position" />
         </joint>
+
+        <gpio name="psm1_teleop_data">
+            <command_interface name="x" />
+            <command_interface name="y" />
+            <command_interface name="z" />
+            <command_interface name="roll" />
+            <command_interface name="pitch" />
+            <command_interface name="yaw" />
+            <command_interface name="gripper" />
+            <state_interface name="x" />
+            <state_interface name="y" />
+            <state_interface name="z" />
+            <state_interface name="roll" />
+            <state_interface name="pitch" />
+            <state_interface name="yaw" />
+            <state_interface name="gripper" />
+        </gpio>
+
+
     </ros2_control>
 
 
@@ -74,7 +93,7 @@
     <ros2_control name="snake_2_system" type="system">
 
         <hardware>
-            <plugin>your_hardware_interface/YourHardwareInterface</plugin>
+            <plugin>leonardo_hardware/PSM2HardwareInterface</plugin>
         </hardware>
 
         <!-- Link 03 公转关节 -->
@@ -136,13 +155,31 @@
             <command_interface name="position" />
             <state_interface name="position" />
         </joint>
+
+        <gpio name="psm2_teleop_data">
+            <command_interface name="x" />
+            <command_interface name="y" />
+            <command_interface name="z" />
+            <command_interface name="roll" />
+            <command_interface name="pitch" />
+            <command_interface name="yaw" />
+            <command_interface name="gripper" />
+            <state_interface name="x" />
+            <state_interface name="y" />
+            <state_interface name="z" />
+            <state_interface name="roll" />
+            <state_interface name="pitch" />
+            <state_interface name="yaw" />
+            <state_interface name="gripper" />
+        </gpio>
+
     </ros2_control>
 
     <!-- ==================== Snake 3 公转关节 ros2_control ==================== -->
     <ros2_control name="snake_3_system" type="system">
 
         <hardware>
-            <plugin>your_hardware_interface/YourHardwareInterface</plugin>
+            <plugin>leonardo_hardware/PSM3HardwareInterface</plugin>
         </hardware>
 
         <!-- Link 03 公转关节 -->
@@ -204,6 +241,24 @@
             <command_interface name="position" />
             <state_interface name="position" />
         </joint>
+
+        <gpio name="psm3_teleop_data">
+            <command_interface name="x" />
+            <command_interface name="y" />
+            <command_interface name="z" />
+            <command_interface name="roll" />
+            <command_interface name="pitch" />
+            <command_interface name="yaw" />
+            <command_interface name="gripper" />
+            <state_interface name="x" />
+            <state_interface name="y" />
+            <state_interface name="z" />
+            <state_interface name="roll" />
+            <state_interface name="pitch" />
+            <state_interface name="yaw" />
+            <state_interface name="gripper" />
+        </gpio>
+
     </ros2_control>
 
 

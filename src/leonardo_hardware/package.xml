@@ -1,21 +1,53 @@
 <?xml version="1.0"?>
 <package format="3">
+
   <name>leonardo_hardware</name>
   <version>0.0.1</version>
-  <description>ROS 2 ros2_control hardware interfaces for Leonardo master devices.</description>
 
-  <maintainer email="luozhw.bit@example.com">Leonardo Maintainer</maintainer>
+  <description>
+    ROS 2 ros2_control hardware interfaces for Leonardo manipulators,
+    including Omega 7, ECM and PSM devices.
+  </description>
+
+  <maintainer email="luozhw.bit@example.com">
+    Leonardo Maintainer
+  </maintainer>
+
   <license>Apache-2.0</license>
+
+  <!-- ================================================================== -->
+  <!-- 构建工具 -->
+  <!-- ================================================================== -->
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
+  <!-- ================================================================== -->
+  <!-- ROS 2 依赖 -->
+  <!-- ================================================================== -->
+
   <depend>hardware_interface</depend>
   <depend>pluginlib</depend>
+
   <depend>rclcpp</depend>
   <depend>rclcpp_lifecycle</depend>
+
+  <!-- ================================================================== -->
+  <!-- Force Dimension SDK -->
+  <!-- ================================================================== -->
+
   <depend>fd_vendor</depend>
 
+  <!-- ================================================================== -->
+  <!-- 插件导出 -->
+  <!-- ================================================================== -->
+
   <export>
+
     <build_type>ament_cmake</build_type>
+
+    <hardware_interface
+      plugin="${prefix}/leonardo_hardware_plugin.xml" />
+
   </export>
+
 </package>
