@@ -59,22 +59,43 @@
             <state_interface name="position" />
         </joint>
 
-        <gpio name="ecm1_teleop_data">
-            <command_interface name="x" />
-            <command_interface name="y" />
-            <command_interface name="z" />
-            <command_interface name="roll" />
-            <command_interface name="pitch" />
-            <command_interface name="yaw" />
-            <command_interface name="gripper" />
-            <state_interface name="x" />
-            <state_interface name="y" />
-            <state_interface name="z" />
-            <state_interface name="roll" />
-            <state_interface name="pitch" />
-            <state_interface name="yaw" />
-            <state_interface name="gripper" />
-        </gpio>
+        <!-- ======================================================== -->
+        <!-- 7. ECM 的末端位姿和夹爪                                       -->
+        <!-- ======================================================== -->
+        <joint name="ecm_x">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="ecm_y">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="ecm_z">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="ecm_roll">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="ecm_pitch">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="ecm_yaw">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="ecm_gripper">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
 
 
     </ros2_control>

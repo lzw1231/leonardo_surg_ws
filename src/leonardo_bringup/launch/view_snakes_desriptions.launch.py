@@ -8,16 +8,30 @@ from launch_ros.parameter_descriptions import ParameterValue
 
 def generate_launch_description():
     # 1. 构建 xacro 文件的完整路径
-    xacro_file = os.path.join(get_package_share_directory("leonardo_description"), "urdf", "leonardo.urdf.xacro")
+    xacro_file = os.path.join(
+        get_package_share_directory("leonardo_description"),
+        "urdf",
+        "leonardo.urdf.xacro",
+    )
 
     # 2. 构建 rviz 配置文件的完整路径
-    rviz_config_file = os.path.join(get_package_share_directory("leonardo_bringup"), "rviz", "view_snakes_des.rviz")
+    rviz_config_file = os.path.join(
+        get_package_share_directory("leonardo_bringup"),
+        "rviz",
+        "view_snakes_des.rviz",
+    )
 
     # 3. 启动 robot_state_publisher 节点
     robot_state_publisher_node = Node(
         package="robot_state_publisher",
         executable="robot_state_publisher",
-        parameters=[{"robot_description": ParameterValue(Command(["xacro ", xacro_file]), value_type=str)}],
+        parameters=[
+            {
+                "robot_description": ParameterValue(
+                    Command(["xacro ", xacro_file]), value_type=str
+                )
+            }
+        ],
     )
 
     # 4. 启动 joint_state_publisher_gui

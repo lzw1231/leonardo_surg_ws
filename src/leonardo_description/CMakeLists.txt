@@ -16,7 +16,6 @@ find_package(ament_cmake REQUIRED)
 
 install(
     DIRECTORY
-        bringup
         endoscopic_camera_manipulator
         master_tool_manipulator
         patient_side_manipulator

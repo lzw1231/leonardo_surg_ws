@@ -169,4 +169,25 @@
 
     <link name="ecm_gear_center_10" />
 
+
+    <!-- 虚拟 links ( 用于生成 x,y,z,roll,pitch,yaw,gripper) -->
+
+    <link name="ecm_x0" />
+    <link name="ecm_x1" />
+    <link name="ecm_y0" />
+    <link name="ecm_y1" />
+    <link name="ecm_z0" />
+    <link name="ecm_z1" />
+
+    <link name="ecm_roll0" />
+    <link name="ecm_roll1" />
+    <link name="ecm_pitch0" />
+    <link name="ecm_pitch1" />
+    <link name="ecm_yaw0" />
+    <link name="ecm_yaw1" />
+
+    <link name="ecm_gripper0" />
+    <link name="ecm_gripper1" />
+
+
 </robot>

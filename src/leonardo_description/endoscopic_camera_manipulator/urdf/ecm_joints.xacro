@@ -301,4 +301,90 @@
     </joint>
 
 
+    <!-- 虚拟 joints ( 用于生成 x,y,z,roll,pitch,yaw,gripper) -->
+    <joint name="ecm_x" type="continuous">
+        <parent link="ecm_x0" />
+        <child link="ecm_x1" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+    </joint>
+
+    <joint name="ecm_y" type="continuous">
+        <parent link="ecm_y0" />
+        <child link="ecm_y1" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+    </joint>
+
+    <joint name="ecm_z" type="continuous">
+        <parent link="ecm_z0" />
+        <child link="ecm_z1" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+    </joint>
+
+    <joint name="ecm_roll" type="continuous">
+        <parent link="ecm_roll0" />
+        <child link="ecm_roll1" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+    </joint>
+
+    <joint name="ecm_pitch" type="continuous">
+        <parent link="ecm_pitch0" />
+        <child link="ecm_pitch1" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+    </joint>
+
+    <joint name="ecm_yaw" type="continuous">
+        <parent link="ecm_yaw0" />
+        <child link="ecm_yaw1" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+    </joint>
+
+    <joint name="ecm_gripper" type="continuous">
+        <parent link="ecm_gripper0" />
+        <child link="ecm_gripper1" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+    </joint>
+
+    <joint name="ecm_x0_00" type="fixed">
+        <parent link="ecm_01" />
+        <child link="ecm_x0" />
+    </joint>
+
+    <joint name="ecm_y0_00" type="fixed">
+        <parent link="ecm_01" />
+        <child link="ecm_y0" />
+    </joint>
+
+    <joint name="ecm_z0_00" type="fixed">
+        <parent link="ecm_01" />
+        <child link="ecm_z0" />
+    </joint>
+
+    <joint name="ecm_roll0_00" type="fixed">
+        <parent link="ecm_01" />
+        <child link="ecm_roll0" />
+    </joint>
+
+    <joint name="ecm_pitch0_00" type="fixed">
+        <parent link="ecm_01" />
+        <child link="ecm_pitch0" />
+    </joint>
+
+    <joint name="ecm_yaw0_00" type="fixed">
+        <parent link="ecm_01" />
+        <child link="ecm_yaw0" />
+    </joint>
+
+    <joint name="ecm_gripper0_00" type="fixed">
+        <parent link="ecm_01" />
+        <child link="ecm_gripper0" />
+    </joint>
+
+
 </robot>

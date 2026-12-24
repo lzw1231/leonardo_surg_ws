@@ -1,11 +1,11 @@
 <?xml version="1.0"?>
-<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="psm_ros2_control">
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="snake__ros2_control">
 
     <!-- ==================== Snake 1 公转关节 ros2_control ==================== -->
     <ros2_control name="snake_1_system" type="system">
 
         <hardware>
-            <plugin>leonardo_hardware/PSM1HardwareInterface</plugin>
+            <plugin>leonardo_hardware/snake_1HardwareInterface</plugin>
         </hardware>
 
         <!-- Link 03 公转关节 -->
@@ -68,22 +68,42 @@
             <state_interface name="position" />
         </joint>
 
-        <gpio name="psm1_teleop_data">
-            <command_interface name="x" />
-            <command_interface name="y" />
-            <command_interface name="z" />
-            <command_interface name="roll" />
-            <command_interface name="pitch" />
-            <command_interface name="yaw" />
-            <command_interface name="gripper" />
-            <state_interface name="x" />
-            <state_interface name="y" />
-            <state_interface name="z" />
-            <state_interface name="roll" />
-            <state_interface name="pitch" />
-            <state_interface name="yaw" />
-            <state_interface name="gripper" />
-        </gpio>
+
+        <!-- 以下是末端位姿和夹爪 -->
+        <joint name="snake_1_x">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="snake_1_y">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="snake_1_z">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="snake_1_roll">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="snake_1_pitch">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="snake_1_yaw">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="snake_1_gripper">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
 
 
     </ros2_control>
@@ -93,7 +113,7 @@
     <ros2_control name="snake_2_system" type="system">
 
         <hardware>
-            <plugin>leonardo_hardware/PSM2HardwareInterface</plugin>
+            <plugin>leonardo_hardware/snake_2HardwareInterface</plugin>
         </hardware>
 
         <!-- Link 03 公转关节 -->
@@ -156,22 +176,41 @@
             <state_interface name="position" />
         </joint>
 
-        <gpio name="psm2_teleop_data">
-            <command_interface name="x" />
-            <command_interface name="y" />
-            <command_interface name="z" />
-            <command_interface name="roll" />
-            <command_interface name="pitch" />
-            <command_interface name="yaw" />
-            <command_interface name="gripper" />
-            <state_interface name="x" />
-            <state_interface name="y" />
-            <state_interface name="z" />
-            <state_interface name="roll" />
-            <state_interface name="pitch" />
-            <state_interface name="yaw" />
-            <state_interface name="gripper" />
-        </gpio>
+        <!-- 以下是末端位姿和夹爪 -->
+        <joint name="snake_2_x">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="snake_2_y">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="snake_2_z">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="snake_2_roll">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="snake_2_pitch">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="snake_2_yaw">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="snake_2_gripper">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
 
     </ros2_control>
 
@@ -179,7 +218,7 @@
     <ros2_control name="snake_3_system" type="system">
 
         <hardware>
-            <plugin>leonardo_hardware/PSM3HardwareInterface</plugin>
+            <plugin>leonardo_hardware/snake_3HardwareInterface</plugin>
         </hardware>
 
         <!-- Link 03 公转关节 -->
@@ -242,22 +281,41 @@
             <state_interface name="position" />
         </joint>
 
-        <gpio name="psm3_teleop_data">
-            <command_interface name="x" />
-            <command_interface name="y" />
-            <command_interface name="z" />
-            <command_interface name="roll" />
-            <command_interface name="pitch" />
-            <command_interface name="yaw" />
-            <command_interface name="gripper" />
-            <state_interface name="x" />
-            <state_interface name="y" />
-            <state_interface name="z" />
-            <state_interface name="roll" />
-            <state_interface name="pitch" />
-            <state_interface name="yaw" />
-            <state_interface name="gripper" />
-        </gpio>
+        <!-- 以下是末端位姿和夹爪 -->
+        <joint name="snake_3_x">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="snake_3_y">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="snake_3_z">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="snake_3_roll">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="snake_3_pitch">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="snake_3_yaw">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="snake_3_gripper">
+            <command_interface name="position" />
+            <state_interface name="position" />
+        </joint>
 
     </ros2_control>
 

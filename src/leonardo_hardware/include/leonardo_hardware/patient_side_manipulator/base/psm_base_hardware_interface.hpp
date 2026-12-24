@@ -1,11 +1,15 @@
 
 #pragma once
 
+#include "leonardo_hardware/can_utils/can_manager.hpp"
+#include "leonardo_hardware/can_utils/psm_command_sender.hpp"
 #include <cstddef>
+#include <cstdint>
 #include <hardware_interface/handle.hpp>
 #include <hardware_interface/system_interface.hpp>
 #include <hardware_interface/types/hardware_interface_return_values.hpp>
 #include <hardware_interface/types/hardware_interface_type_values.hpp>
+#include <memory>
 #include <rclcpp/duration.hpp>
 #include <rclcpp/rclcpp.hpp>
 #include <rclcpp/time.hpp>
@@ -21,75 +25,44 @@ namespace leonardo_hardware {
  * 统一管理三个 PSM 的机械关节接口和遥操作 GPIO 接口。
  *
  * 每个 PSM 包含：
- * - 10 个机械关节，每个关节提供 position 命令接口和状态接口；
- * - 1 组遥操作 GPIO，包含 7 个命令接口和 7 个状态接口。
+ * - 10 个机械关节 position 命令接口和状态接口；
+ * - 7 个遥操作 GPIO 命令接口和状态接口。
  *
- * 当前版本仅实现接口导出和内部缓存管理，
- * 暂不实现实际硬件通信逻辑。
+ * 当前阶段：
+ * - 保留机械关节接口及内部缓存；
+ * - 通过 GPIO 命令接口读取末端数据；
+ * - 将数据封装为 A4、A5、A6 三帧；
+ * - 通过 SocketCAN 发送至对应 PSM。
  */
 class PSMBaseHardwareInterface : public hardware_interface::SystemInterface {
+
   public:
-    explicit PSMBaseHardwareInterface(std::vector<std::string> joint_names, std::string gpio_name);
+    explicit PSMBaseHardwareInterface(std::vector<std::string> joint_names, std::string gpio_name,
+                                      can::CanChannel can_channel, std::uint32_t can_id);
 
     ~PSMBaseHardwareInterface() override = default;
 
-    /**
-     * @brief 初始化硬件接口。
-     */
     hardware_interface::CallbackReturn on_init(const hardware_interface::HardwareInfo &info) override;
 
-    /**
-     * @brief 导出机械关节和 GPIO 状态接口。
-     */
     std::vector<hardware_interface::StateInterface> export_state_interfaces() override;
 
-    /**
-     * @brief 导出机械关节和 GPIO 命令接口。
-     */
     std::vector<hardware_interface::CommandInterface> export_command_interfaces() override;
 
-    /**
-     * @brief 激活硬件接口。
-     */
     hardware_interface::CallbackReturn on_activate(const rclcpp_lifecycle::State &previous_state) override;
 
-    /**
-     * @brief 停用硬件接口。
-     */
     hardware_interface::CallbackReturn on_deactivate(const rclcpp_lifecycle::State &previous_state) override;
 
-    /**
-     * @brief 读取硬件状态。
-     *
-     * 当前暂不实现实际硬件读取逻辑。
-     */
     hardware_interface::return_type read(const rclcpp::Time &time, const rclcpp::Duration &period) override;
 
-    /**
-     * @brief 写入硬件命令。
-     *
-     * 当前暂不实现实际硬件写入逻辑。
-     */
     hardware_interface::return_type write(const rclcpp::Time &time, const rclcpp::Duration &period) override;
 
   protected:
     static constexpr std::size_t GPIO_INTERFACE_COUNT = 7;
 
-    /**
-     * @brief 机械关节名称。
-     *
-     * 由 PSM1、PSM2、PSM3 派生类分别提供。
-     */
+    /// 机械关节名称。
     std::vector<std::string> joint_names_;
 
-    /**
-     * @brief 当前 PSM 的 GPIO 名称。
-     *
-     * 分别为：
-     * psm1_teleop_data
-     * psm2_teleop_data
-     * psm3_teleop_data
-     */
+    /// 当前 PSM 的 GPIO 名称。
     std::string gpio_name_;
 
   private:
@@ -119,9 +92,28 @@ class PSMBaseHardwareInterface : public hardware_interface::SystemInterface {
      */
     std::vector<double> teleop_states_;
 
+    /// 当前 PSM 使用的 CAN 通道。
+    can::CanChannel can_channel_;
+
+    /// 当前 PSM 使用的 CAN ID。
+    std::uint32_t can_id_;
+
     /**
-     * @brief 遥操作 GPIO 接口名称。
+     * @brief 共享 CAN 管理器。
+     *
+     * 多个 PSM 硬件插件共享同一个 CanManager。
+     * 最后一个持有者释放时，管理器才会被销毁。
      */
+    std::shared_ptr<can::CanManager> can_manager_;
+
+    /**
+     * @brief 当前 PSM 专属命令发送器。
+     *
+     * 通过 can_manager_ 获取对应 CAN 总线。
+     */
+    std::unique_ptr<can::PSMCommandSender> command_sender_;
+
+    /// 遥操作 GPIO 接口名称。
     static const std::vector<std::string> GPIO_INTERFACE_NAMES;
 
     /**

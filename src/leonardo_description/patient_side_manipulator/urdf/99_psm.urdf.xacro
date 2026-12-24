@@ -6,4 +6,6 @@
     <xacro:include filename="$(find leonardo_description)/patient_side_manipulator/urdf/snake_2.xacro" />
     <xacro:include filename="$(find leonardo_description)/patient_side_manipulator/urdf/snake_3.xacro" />
 
+    <xacro:include filename="$(find leonardo_description)/patient_side_manipulator/urdf/ros2_control.xacro" />
+
 </robot>

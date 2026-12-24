@@ -1,4 +1,4 @@
-controller_manager:
+/leonardo/controller_manager:
   ros__parameters:
     update_rate: 200
 
@@ -11,17 +11,17 @@ controller_manager:
     omega_7_right_state_controller:
       type: leonardo_controllers/Omega7RightStateController
 
-    ecm1_controller:
-      type: leonardo_controllers/ECM1Controller
+    # ecm1_controller:
+    #   type: leonardo_controllers/ECM1Controller
 
-    psm1_controller:
-      type: leonardo_controllers/PSM1Controller
+    # psm1_controller:
+    #   type: leonardo_controllers/PSM1Controller
 
-    psm2_controller:
-      type: leonardo_controllers/PSM2Controller
+    # psm2_controller:
+    #   type: leonardo_controllers/PSM2Controller
 
-    psm3_controller:
-      type: leonardo_controllers/PSM3Controller
+    # psm3_controller:
+    #   type: leonardo_controllers/PSM3Controller
 
     teleop_command_router:
       type: leonardo_controllers/TeleopCommandRouter
@@ -29,8 +29,6 @@ controller_manager:
 teleop_command_router:
   ros__parameters:
     pedal_key_event_topic: /leonardo/foot_pedal/pedal_key_event
-
     left_reference_prefix: omega_7_left_state_controller
     right_reference_prefix: omega_7_right_state_controller
-
     teleop_command_topic: /leonardo/teleop/teleop_command

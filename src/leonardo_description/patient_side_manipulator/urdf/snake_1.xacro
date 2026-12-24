@@ -352,7 +352,6 @@
         </visual>
     </link>
 
-
     <!-- ==================== snake_1 模型 Joint ==================== -->
     <!-- link00 -> link01 -->
     <joint name="snake_1_joint_00_to_01" type="fixed">
@@ -645,11 +644,113 @@
     <joint name="snake_1_joint_20_22" type="revolute">
         <parent link="snake_1_20" />
         <child link="snake_1_22" />
-        <origin xyz="-0 0 0" rpy="0 0 0" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
         <axis xyz="0 0 1" />
         <limit effort="1000" velocity="12.566370614359" lower="-1.047197551197" upper="0" />
         <mimic joint="snake_1_joint_20_21" multiplier="-1.0" offset="0.0" />
     </joint>
 
+    <!-- 虚拟 links 和 joints (x,y,z,roll,pitch,yaw,gripper) -->
+
+    <link name="snake_1_x0" />
+    <link name="snake_1_x1" />
+    <link name="snake_1_y0" />
+    <link name="snake_1_y1" />
+    <link name="snake_1_z0" />
+    <link name="snake_1_z1" />
+
+    <link name="snake_1_roll0" />
+    <link name="snake_1_roll1" />
+    <link name="snake_1_pitch0" />
+    <link name="snake_1_pitch1" />
+    <link name="snake_1_yaw0" />
+    <link name="snake_1_yaw1" />
+
+    <link name="snake_1_gripper0" />
+    <link name="snake_1_gripper1" />
+
+    <joint name="snake_1_x" type="continuous">
+        <parent link="snake_1_x0" />
+        <child link="snake_1_x1" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+    </joint>
+
+    <joint name="snake_1_y" type="continuous">
+        <parent link="snake_1_y0" />
+        <child link="snake_1_y1" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+    </joint>
+
+    <joint name="snake_1_z" type="continuous">
+        <parent link="snake_1_z0" />
+        <child link="snake_1_z1" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+    </joint>
+
+    <joint name="snake_1_roll" type="continuous">
+        <parent link="snake_1_roll0" />
+        <child link="snake_1_roll1" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+    </joint>
+
+    <joint name="snake_1_pitch" type="continuous">
+        <parent link="snake_1_pitch0" />
+        <child link="snake_1_pitch1" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+    </joint>
+
+    <joint name="snake_1_yaw" type="continuous">
+        <parent link="snake_1_yaw0" />
+        <child link="snake_1_yaw1" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+    </joint>
+
+    <joint name="snake_1_gripper" type="continuous">
+        <parent link="snake_1_gripper0" />
+        <child link="snake_1_gripper1" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+    </joint>
+
+    <joint name="snake_1_x0_00" type="fixed">
+        <parent link="snake_1_00" />
+        <child link="snake_1_x0" />
+    </joint>
+
+    <joint name="snake_1_y0_00" type="fixed">
+        <parent link="snake_1_00" />
+        <child link="snake_1_y0" />
+    </joint>
+
+    <joint name="snake_1_z0_00" type="fixed">
+        <parent link="snake_1_00" />
+        <child link="snake_1_z0" />
+    </joint>
+
+    <joint name="snake_1_roll0_00" type="fixed">
+        <parent link="snake_1_00" />
+        <child link="snake_1_roll0" />
+    </joint>
+
+    <joint name="snake_1_pitch0_00" type="fixed">
+        <parent link="snake_1_00" />
+        <child link="snake_1_pitch0" />
+    </joint>
+
+    <joint name="snake_1_yaw0_00" type="fixed">
+        <parent link="snake_1_00" />
+        <child link="snake_1_yaw0" />
+    </joint>
+
+    <joint name="snake_1_gripper0_00" type="fixed">
+        <parent link="snake_1_00" />
+        <child link="snake_1_gripper0" />
+    </joint>
 
 </robot>

@@ -35,13 +35,11 @@ add_library(${PROJECT_NAME} SHARED
   # ----------------------------------------------------------------------------
   # Endoscopic Camera Manipulator (ECM)
   # ----------------------------------------------------------------------------
-
   src/endoscopic_camera_manipulator/ecm1_hardware_interface.cpp
 
   # ----------------------------------------------------------------------------
   # Master Tool Manipulator (Omega 7)
   # ----------------------------------------------------------------------------
-
   src/master_tool_manipulator/omega_7/base/omega7_base_hardware.cpp
   src/master_tool_manipulator/omega_7/hands/omega7_left_hardware.cpp
   src/master_tool_manipulator/omega_7/hands/omega7_right_hardware.cpp
@@ -49,11 +47,17 @@ add_library(${PROJECT_NAME} SHARED
   # ----------------------------------------------------------------------------
   # Patient Side Manipulator (PSM)
   # ----------------------------------------------------------------------------
-
   src/patient_side_manipulator/base/psm_base_hardware_interface.cpp
   src/patient_side_manipulator/psm/psm1_hardware_interface.cpp
   src/patient_side_manipulator/psm/psm2_hardware_interface.cpp
   src/patient_side_manipulator/psm/psm3_hardware_interface.cpp
+
+  # ----------------------------------------------------------------------------
+  # CAN通信
+  # ----------------------------------------------------------------------------
+  src/can_utils/can_bus.cpp
+  src/can_utils/can_manager.cpp
+  src/can_utils/psm_command_sender.cpp
 
 )
 
